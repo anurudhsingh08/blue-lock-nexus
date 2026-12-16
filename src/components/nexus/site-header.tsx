@@ -1,0 +1,89 @@
+import { Menu, X } from "lucide-react";
+import { useState } from "react";
+
+import { navItems } from "@/lib/nexus-data";
+
+export function Wordmark() {
+  return (
+    <span className="flex items-center gap-2 font-display text-base font-bold tracking-[0.18em] uppercase">
+      <svg viewBox="0 0 24 24" className="size-6 text-accent" aria-hidden="true">
+        <polygon
+          points="12,2 22,9.5 18.2,21 5.8,21 2,9.5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+        <circle cx="12" cy="12.5" r="2.6" fill="currentColor" />
+      </svg>
+      <span>
+        Blue Lock <span className="text-gradient-nexus">Nexus</span>
+      </span>
+    </span>
+  );
+}
+
+export function SiteHeader() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/75 backdrop-blur-xl">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <a href="#home" aria-label="Blue Lock Nexus home" className="shrink-0">
+          <Wordmark />
+        </a>
+
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex items-center gap-1">
+            {navItems.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <button
+          type="button"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen((v) => !v)}
+          className="inline-flex size-10 items-center justify-center rounded-md border border-border bg-secondary text-foreground transition-colors hover:border-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden lg:hidden"
+        >
+          {open ? <X className="size-5" /> : <Menu className="size-5" />}
+        </button>
+      </div>
+
+      {open ? (
+        <nav
+          id="mobile-menu"
+          aria-label="Mobile"
+          className="border-t border-border bg-background/95 px-4 pt-2 pb-5 lg:hidden"
+        >
+          <ul className="grid grid-cols-2 gap-2">
+            {navItems.map((item, i) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="flex items-center gap-3 rounded-lg border border-border bg-card px-3 py-3 text-sm font-semibold tracking-wide uppercase transition-colors hover:border-accent"
+                >
+                  <span className="font-display text-xs text-accent">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ) : null}
+    </header>
+  );
+}

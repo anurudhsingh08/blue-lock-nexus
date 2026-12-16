@@ -1,0 +1,302 @@
+// Content for the Blue Lock Nexus homepage. Unofficial fan project:
+// every rating below is demonstration data, never an official statistic.
+
+export type NexusCharacter = {
+  id: string;
+  name: string;
+  position: string;
+  team: string;
+  trait: string;
+  blurb: string;
+  hue: number;
+  featured: boolean;
+  demoRating: number;
+};
+
+export const characters: NexusCharacter[] = [
+  {
+    id: "isagi",
+    name: "Yoichi Isagi",
+    position: "Forward",
+    team: "Team Z",
+    trait: "Spatial awareness",
+    blurb: "The series' protagonist, a striker who reads the whole pitch to find where the goal will be born.",
+    hue: 255,
+    featured: true,
+    demoRating: 94,
+  },
+  {
+    id: "rin",
+    name: "Rin Itoshi",
+    position: "Forward",
+    team: "Blue Lock",
+    trait: "Precision kicking",
+    blurb: "Sae Itoshi's younger brother, a cold and complete striker who controls the flow of a match.",
+    hue: 195,
+    featured: true,
+    demoRating: 95,
+  },
+  {
+    id: "bachira",
+    name: "Meguru Bachira",
+    position: "Forward",
+    team: "Team Z",
+    trait: "Dribbling",
+    blurb: "A free-spirited dribbler who plays alongside the 'monster' he feels inside him.",
+    hue: 95,
+    featured: true,
+    demoRating: 91,
+  },
+  {
+    id: "nagi",
+    name: "Seishiro Nagi",
+    position: "Forward",
+    team: "Team V",
+    trait: "Ball trapping",
+    blurb: "A lazy genius whose first touch turns impossible passes into shots.",
+    hue: 285,
+    featured: true,
+    demoRating: 92,
+  },
+  {
+    id: "barou",
+    name: "Shoei Barou",
+    position: "Forward",
+    team: "Team X",
+    trait: "Power shooting",
+    blurb: "The self-proclaimed King, who treats every pitch as his own kingdom.",
+    hue: 25,
+    featured: true,
+    demoRating: 91,
+  },
+  {
+    id: "chigiri",
+    name: "Hyoma Chigiri",
+    position: "Forward",
+    team: "Team Z",
+    trait: "Explosive speed",
+    blurb: "A sprinter who returned from a serious knee injury to run free again.",
+    hue: 355,
+    featured: true,
+    demoRating: 89,
+  },
+  {
+    id: "kunigami",
+    name: "Rensuke Kunigami",
+    position: "Forward",
+    team: "Team Z",
+    trait: "Long-range left foot",
+    blurb: "A straightforward striker who dreams of becoming a football hero.",
+    hue: 45,
+    featured: false,
+    demoRating: 88,
+  },
+  {
+    id: "reo",
+    name: "Reo Mikage",
+    position: "Midfielder",
+    team: "Team V",
+    trait: "All-round ability",
+    blurb: "The heir who brought Nagi into football and can do a bit of everything.",
+    hue: 305,
+    featured: false,
+    demoRating: 88,
+  },
+  {
+    id: "shidou",
+    name: "Ryusei Shidou",
+    position: "Forward",
+    team: "Blue Lock",
+    trait: "Penalty-area instinct",
+    blurb: "A wild, acrobatic finisher who lives for the explosion of a goal.",
+    hue: 335,
+    featured: false,
+    demoRating: 92,
+  },
+  {
+    id: "sae",
+    name: "Sae Itoshi",
+    position: "Midfielder",
+    team: "Japan U-20",
+    trait: "Playmaking",
+    blurb: "Rin's older brother, a prodigy playmaker who made his name in Spain.",
+    hue: 15,
+    featured: false,
+    demoRating: 96,
+  },
+  {
+    id: "aiku",
+    name: "Oliver Aiku",
+    position: "Defender",
+    team: "Japan U-20",
+    trait: "Defensive reading",
+    blurb: "Captain of Japan U-20 and the wall the Blue Lock strikers must break.",
+    hue: 150,
+    featured: false,
+    demoRating: 90,
+  },
+  {
+    id: "kaiser",
+    name: "Michael Kaiser",
+    position: "Forward",
+    team: "Bastard München",
+    trait: "Kaiser Impact",
+    blurb: "Bastard München's young star, with one of the fastest shooting swings in the story.",
+    hue: 225,
+    featured: false,
+    demoRating: 96,
+  },
+];
+
+export const featuredCharacters = characters.filter((c) => c.featured);
+
+/** Matches a search against a character's name, team, position and trait. */
+export function searchCharacters(list: NexusCharacter[], query: string): NexusCharacter[] {
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (terms.length === 0) return list;
+  return list.filter((c) => {
+    const haystack = `${c.name} ${c.team} ${c.position} ${c.trait}`.toLowerCase();
+    return terms.every((t) => haystack.includes(t));
+  });
+}
+
+/** Demo rankings: highest demonstration rating first, names A–Z on ties. */
+export function rankByDemoRating(list: NexusCharacter[]): NexusCharacter[] {
+  return [...list].sort((a, b) => b.demoRating - a.demoRating || a.name.localeCompare(b.name));
+}
+
+export function initials(name: string): string {
+  return name
+    .split(/\s+/)
+    .map((part) => part.charAt(0))
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+}
+
+export type NexusTeam = { id: string; name: string; stage: string; blurb: string; hue: number };
+
+export const teams: NexusTeam[] = [
+  {
+    id: "team-z",
+    name: "Team Z",
+    stage: "First Selection",
+    blurb: "The lowest-ranked group of the first selection, and where Isagi's story begins.",
+    hue: 255,
+  },
+  {
+    id: "team-v",
+    name: "Team V",
+    stage: "First Selection",
+    blurb: "The dominant side of Building 5, led by Nagi, Reo and Zantetsu.",
+    hue: 285,
+  },
+  {
+    id: "japan-u20",
+    name: "Japan U-20",
+    stage: "U-20 Match",
+    blurb: "The national youth side that faces the Blue Lock Eleven, with Aiku in defence and Sae in midfield.",
+    hue: 15,
+  },
+  {
+    id: "bastard-munchen",
+    name: "Bastard München",
+    stage: "Neo Egoist League",
+    blurb: "The German club of the Neo Egoist League, built on rational football under Noel Noa.",
+    hue: 225,
+  },
+  {
+    id: "manshine-city",
+    name: "Manshine City",
+    stage: "Neo Egoist League",
+    blurb: "The English club of the Neo Egoist League, focused on peak physical ability.",
+    hue: 195,
+  },
+  {
+    id: "pxg",
+    name: "Paris X Gen",
+    stage: "Neo Egoist League",
+    blurb: "The French club of the Neo Egoist League, led by master striker Julian Loki.",
+    hue: 335,
+  },
+];
+
+export type Flashcard = { id: string; category: string; question: string; answer: string };
+
+export const flashcards: Flashcard[] = [
+  {
+    id: "king",
+    category: "Characters",
+    question: "Which striker calls himself the King of the pitch?",
+    answer: "Shoei Barou",
+  },
+  {
+    id: "project",
+    category: "Story",
+    question: "Who designed and runs the Blue Lock project?",
+    answer: "Jinpachi Ego",
+  },
+  {
+    id: "brothers",
+    category: "Characters",
+    question: "Who is Rin Itoshi's older brother?",
+    answer: "Sae Itoshi",
+  },
+  {
+    id: "count",
+    category: "Story",
+    question: "How many forwards are gathered at the start of Blue Lock?",
+    answer: "300",
+  },
+];
+
+export type StoryArc = { id: string; order: string; name: string; summary: string };
+
+export const storyArcs: StoryArc[] = [
+  {
+    id: "first-selection",
+    order: "01",
+    name: "First Selection",
+    summary:
+      "Three hundred forwards enter Blue Lock and are split into teams that play a round-robin. Team Z, the lowest-ranked group, has to learn what a striker's 'weapon' is to survive.",
+  },
+  {
+    id: "second-selection",
+    order: "02",
+    name: "Second Selection",
+    summary:
+      "Players clear solo stages, then form small teams for matches where the winners take a player from the losers. Rivalries and new partnerships reshape everyone.",
+  },
+  {
+    id: "third-selection",
+    order: "03",
+    name: "Third Selection",
+    summary:
+      "The remaining players try out around the top-ranked strikers to earn a place in the Blue Lock Eleven.",
+  },
+  {
+    id: "u20",
+    order: "04",
+    name: "U-20 Match",
+    summary:
+      "The Blue Lock Eleven plays Japan's U-20 national team in a match that decides whether the project continues.",
+  },
+  {
+    id: "neo-egoist-league",
+    order: "05",
+    name: "Neo Egoist League",
+    summary:
+      "The strikers join clubs modelled on Europe's top leagues and compete for auction value and a place in the Japan squad.",
+  },
+];
+
+export const navItems = [
+  { label: "Home", href: "#home" },
+  { label: "Characters", href: "#characters" },
+  { label: "Teams", href: "#teams" },
+  { label: "Rankings", href: "#rankings" },
+  { label: "Flashcards", href: "#flashcards" },
+  { label: "Story", href: "#story" },
+  { label: "PWC", href: "#pwc" },
+  { label: "Quiz", href: "#quiz" },
+] as const;

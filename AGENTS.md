@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Site content (characters, teams, arcs, flashcards, nav) lives in `src/lib/nexus-data.ts`; sections read from it. Why: one source for later module pages.
+- Homepage sections are separate components in `src/components/nexus/`, composed in `src/routes/index.tsx`. Why: reusable across future module routes.
+- The theme is dark-only; tokens and custom utilities (gradients, glows, crest placeholders) are defined in `src/styles.css`. Why: no hard-coded colors in components.
+- Nav items point at homepage section anchors until a module gets its own route; then switch that item to a `<Link>`. Why: modules are built in later phases.

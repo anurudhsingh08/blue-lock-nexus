@@ -1,3 +1,12 @@
+import nagiPicture from "@/assets/characters/nagi.jpg.asset.json";
+import chigiriPicture from "@/assets/characters/chigiri.jpg.asset.json";
+import bachiraPicture from "@/assets/characters/bachira.jpg.asset.json";
+import kaiserPicture from "@/assets/characters/kaiser.jpg.asset.json";
+import shidouPicture from "@/assets/characters/shidou.jpg.asset.json";
+import reoPicture from "@/assets/characters/reo.jpg.asset.json";
+import nikoPicture from "@/assets/characters/niko.jpg.asset.json";
+import karasuPicture from "@/assets/characters/karasu.jpg.asset.json";
+import yukimiyaPicture from "@/assets/characters/yukimiya.jpg.asset.json";
 import anriPicture from "@/assets/characters/anri.jpg.asset.json";
 import barouPicture from "@/assets/characters/barou.jpg.asset.json";
 import hioriPicture from "@/assets/characters/hiori.jpg.asset.json";
@@ -60,6 +69,7 @@ export const characters: NexusCharacter[] = [
     hue: 95,
     featured: true,
     demoRating: 91,
+    image: bachiraPicture.url,
   },
   {
     id: "nagi",
@@ -71,6 +81,7 @@ export const characters: NexusCharacter[] = [
     hue: 285,
     featured: true,
     demoRating: 92,
+    image: nagiPicture.url,
   },
   {
     id: "barou",
@@ -94,6 +105,7 @@ export const characters: NexusCharacter[] = [
     hue: 355,
     featured: true,
     demoRating: 89,
+    image: chigiriPicture.url,
   },
   {
     id: "kunigami",
@@ -116,6 +128,7 @@ export const characters: NexusCharacter[] = [
     hue: 305,
     featured: false,
     demoRating: 88,
+    image: reoPicture.url,
   },
   {
     id: "shidou",
@@ -127,6 +140,7 @@ export const characters: NexusCharacter[] = [
     hue: 335,
     featured: false,
     demoRating: 92,
+    image: shidouPicture.url,
   },
   {
     id: "sae",
@@ -161,6 +175,7 @@ export const characters: NexusCharacter[] = [
     hue: 225,
     featured: false,
     demoRating: 96,
+    image: kaiserPicture.url,
   },
   {
     id: "otoya",
@@ -197,6 +212,42 @@ export const characters: NexusCharacter[] = [
     featured: false,
     demoRating: 84,
     image: sendouPicture.url,
+  },
+  {
+    id: "niko",
+    name: "Ikki Niko",
+    position: "Forward",
+    team: "Team Y",
+    trait: "Game vision",
+    blurb: "Team Y's quiet strategist, who reads the pitch much like Isagi does.",
+    hue: 240,
+    featured: false,
+    demoRating: 86,
+    image: nikoPicture.url,
+  },
+  {
+    id: "karasu",
+    name: "Tabito Karasu",
+    position: "Forward",
+    team: "Blue Lock",
+    trait: "Game analysis",
+    blurb: "A sharp analyst who finds the weakest point in an opponent and attacks it.",
+    hue: 275,
+    featured: false,
+    demoRating: 89,
+    image: karasuPicture.url,
+  },
+  {
+    id: "yukimiya",
+    name: "Kenyu Yukimiya",
+    position: "Forward",
+    team: "Bastard München",
+    trait: "One-on-one dribbling",
+    blurb: "A model turned striker who takes on any defender one-on-one.",
+    hue: 40,
+    featured: false,
+    demoRating: 88,
+    image: yukimiyaPicture.url,
   },
   {
     id: "anri",

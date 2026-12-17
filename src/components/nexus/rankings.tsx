@@ -1,6 +1,6 @@
-import { characters, initials, rankByDemoRating } from "@/lib/nexus-data";
+import { characters, rankByDemoRating } from "@/lib/nexus-data";
 
-import { Crest } from "./crest";
+import { Portrait } from "./portrait";
 import { DemoBadge, PhaseBadge, Section, SectionHeading } from "./section";
 
 export function Rankings() {
@@ -49,7 +49,7 @@ export function Rankings() {
                 >
                   {i + 1}
                 </span>
-                <Crest label={initials(c.name)} hue={c.hue} className="size-10 rounded-md text-[8px]" />
+                <Portrait character={c} className="size-14 rounded-md text-[10px]" />
                 <div className="min-w-0">
                   <p className="truncate font-display text-sm font-semibold tracking-wide uppercase">
                     {c.name}

@@ -5,7 +5,7 @@ import { characters, storyArcs, teams } from "@/lib/nexus-data";
 
 export function Hero() {
   const facts = [
-    { value: characters.length, label: "Strikers profiled" },
+    { value: characters.length, label: "Characters profiled" },
     { value: teams.length, label: "Teams featured" },
     { value: storyArcs.length, label: "Story arcs mapped" },
   ];

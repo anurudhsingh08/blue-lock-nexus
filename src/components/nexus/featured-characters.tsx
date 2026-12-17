@@ -1,28 +1,28 @@
-import { featuredCharacters, initials } from "@/lib/nexus-data";
+import { galleryCharacters } from "@/lib/nexus-data";
 
-import { Crest } from "./crest";
+import { Portrait } from "./portrait";
 import { Section, SectionHeading } from "./section";
 
 export function FeaturedCharacters() {
   return (
     <Section id="characters">
       <SectionHeading
-        eyebrow="Featured strikers"
+        eyebrow="Featured characters"
         title="The egoists to know"
-        description="Six of the strikers at the heart of the story. Emblems are original placeholders, not official artwork."
+        description="The faces at the heart of the story. A glowing emblem holds the place wherever a picture is still to come."
       />
-      <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
-        {featuredCharacters.map((c, i) => (
+      <ul className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
+        {galleryCharacters.map((c, i) => (
           <li
             key={c.id}
             className="nexus-reveal group bg-gradient-card shadow-soft relative overflow-hidden rounded-xl border border-border transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
           >
-            <Crest
-              label={initials(c.name)}
-              hue={c.hue}
-              className="aspect-[4/3] w-full text-2xl transition-transform duration-500 group-hover:scale-105 sm:text-4xl"
+            <Portrait
+              character={c}
+              slotLabel
+              className="aspect-square w-full text-2xl transition-transform duration-500 group-hover:scale-105 sm:text-4xl"
             />
-            <span className="absolute top-3 left-3 font-display text-xs font-semibold tracking-widest text-foreground/70">
+            <span className="absolute top-3 left-3 rounded-sm bg-background/70 px-1.5 py-0.5 font-display text-xs font-semibold tracking-widest text-foreground/80">
               {String(i + 1).padStart(2, "0")}
             </span>
             <div className="relative p-4 sm:p-5">

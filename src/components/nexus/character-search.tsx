@@ -1,9 +1,9 @@
 import { Search, X } from "lucide-react";
 import { useState } from "react";
 
-import { characters, initials, searchCharacters } from "@/lib/nexus-data";
+import { characters, searchCharacters } from "@/lib/nexus-data";
 
-import { Crest } from "./crest";
+import { Portrait } from "./portrait";
 import { PhaseBadge, Section, SectionHeading } from "./section";
 
 const suggestions = ["Team Z", "Midfielder", "Itoshi", "Speed"];
@@ -70,7 +70,7 @@ export function CharacterSearch() {
                 key={c.id}
                 className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-lg border border-border bg-background/60 p-3 transition-colors hover:border-accent/60"
               >
-                <Crest label={initials(c.name)} hue={c.hue} className="size-12 rounded-md text-[9px]" />
+                <Portrait character={c} className="size-16 rounded-md text-[11px]" />
                 <div className="min-w-0">
                   <p className="truncate font-display text-sm font-semibold tracking-wide uppercase">
                     {c.name}

@@ -13,7 +13,7 @@ describe("character search", () => {
 
   it("finds characters by team", () => {
     const names = searchCharacters(characters, "japan u-20").map((c) => c.name);
-    expect(names).toEqual(["Sae Itoshi", "Oliver Aiku"]);
+    expect(names).toEqual(["Sae Itoshi", "Oliver Aiku", "Shuto Sendou"]);
   });
 
   it("returns nothing when no character matches", () => {
@@ -36,5 +36,10 @@ describe("homepage line-up", () => {
   it("orders the demo rankings from highest rating down", () => {
     const ratings = rankByDemoRating(characters).map((c) => c.demoRating);
     expect(ratings).toEqual([...ratings].sort((a, b) => b - a));
+  });
+
+  it("leaves staff without a rating out of the demo rankings", () => {
+    expect(characters.map((c) => c.name)).toContain("Anri Teieri");
+    expect(rankByDemoRating(characters).map((c) => c.name)).not.toContain("Anri Teieri");
   });
 });

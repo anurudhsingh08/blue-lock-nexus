@@ -1,3 +1,12 @@
+import anriPicture from "@/assets/characters/anri.jpg.asset.json";
+import barouPicture from "@/assets/characters/barou.jpg.asset.json";
+import hioriPicture from "@/assets/characters/hiori.jpg.asset.json";
+import isagiPicture from "@/assets/characters/isagi.jpg.asset.json";
+import otoyaPicture from "@/assets/characters/otoya.jpg.asset.json";
+import rinPicture from "@/assets/characters/rin.jpg.asset.json";
+import saePicture from "@/assets/characters/sae.jpg.asset.json";
+import sendouPicture from "@/assets/characters/sendou.jpg.asset.json";
+
 // Content for the Blue Lock Nexus homepage. Unofficial fan project:
 // every rating below is demonstration data, never an official statistic.
 
@@ -10,7 +19,10 @@ export type NexusCharacter = {
   blurb: string;
   hue: number;
   featured: boolean;
-  demoRating: number;
+  /** Demonstration rating; null for characters who are not ranked (staff). */
+  demoRating: number | null;
+  /** Picture supplied by the site owner; leave out until one arrives. */
+  image?: string;
 };
 
 export const characters: NexusCharacter[] = [
@@ -24,6 +36,7 @@ export const characters: NexusCharacter[] = [
     hue: 255,
     featured: true,
     demoRating: 94,
+    image: isagiPicture.url,
   },
   {
     id: "rin",
@@ -35,6 +48,7 @@ export const characters: NexusCharacter[] = [
     hue: 195,
     featured: true,
     demoRating: 95,
+    image: rinPicture.url,
   },
   {
     id: "bachira",
@@ -68,6 +82,7 @@ export const characters: NexusCharacter[] = [
     hue: 25,
     featured: true,
     demoRating: 91,
+    image: barouPicture.url,
   },
   {
     id: "chigiri",
@@ -123,6 +138,7 @@ export const characters: NexusCharacter[] = [
     hue: 15,
     featured: false,
     demoRating: 96,
+    image: saePicture.url,
   },
   {
     id: "aiku",
@@ -146,9 +162,60 @@ export const characters: NexusCharacter[] = [
     featured: false,
     demoRating: 96,
   },
+  {
+    id: "otoya",
+    name: "Eita Otoya",
+    position: "Forward",
+    team: "Blue Lock",
+    trait: "Stealth movement",
+    blurb: "A ninja-like forward who slips behind defenders unnoticed.",
+    hue: 150,
+    featured: false,
+    demoRating: 87,
+    image: otoyaPicture.url,
+  },
+  {
+    id: "hiori",
+    name: "Yo Hiori",
+    position: "Midfielder",
+    team: "Bastard München",
+    trait: "Passing vision",
+    blurb: "A calm, technical player whose passes bring out the best in the striker he believes in.",
+    hue: 215,
+    featured: false,
+    demoRating: 89,
+    image: hioriPicture.url,
+  },
+  {
+    id: "sendou",
+    name: "Shuto Sendou",
+    position: "Forward",
+    team: "Japan U-20",
+    trait: "Finishing",
+    blurb: "Japan U-20's starting striker when the match against Blue Lock kicks off.",
+    hue: 30,
+    featured: false,
+    demoRating: 84,
+    image: sendouPicture.url,
+  },
+  {
+    id: "anri",
+    name: "Anri Teieri",
+    position: "Staff",
+    team: "Japan Football Union",
+    trait: "Project management",
+    blurb: "The Japan Football Union staff member who backs the Blue Lock project alongside Jinpachi Ego.",
+    hue: 345,
+    featured: false,
+    demoRating: null,
+    image: anriPicture.url,
+  },
 ];
 
 export const featuredCharacters = characters.filter((c) => c.featured);
+
+/** Homepage gallery: the featured strikers first, then everyone else. */
+export const galleryCharacters = [...featuredCharacters, ...characters.filter((c) => !c.featured)];
 
 /** Matches a search against a character's name, team, position and trait. */
 export function searchCharacters(list: NexusCharacter[], query: string): NexusCharacter[] {
@@ -160,9 +227,13 @@ export function searchCharacters(list: NexusCharacter[], query: string): NexusCh
   });
 }
 
-/** Demo rankings: highest demonstration rating first, names A–Z on ties. */
-export function rankByDemoRating(list: NexusCharacter[]): NexusCharacter[] {
-  return [...list].sort((a, b) => b.demoRating - a.demoRating || a.name.localeCompare(b.name));
+export type RankedCharacter = NexusCharacter & { demoRating: number };
+
+/** Demo rankings: highest demonstration rating first, names A–Z on ties. Unrated characters are left out. */
+export function rankByDemoRating(list: NexusCharacter[]): RankedCharacter[] {
+  return list
+    .filter((c): c is RankedCharacter => c.demoRating !== null)
+    .sort((a, b) => b.demoRating - a.demoRating || a.name.localeCompare(b.name));
 }
 
 export function initials(name: string): string {

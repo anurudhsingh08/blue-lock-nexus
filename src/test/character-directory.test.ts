@@ -1,0 +1,41 @@
+import { describe, expect, it } from "vitest";
+
+import { filterCharacters, sortCharacters, toggleFavorite } from "@/lib/character-directory";
+import { hasProfile } from "@/lib/character-profiles";
+import { characters } from "@/lib/nexus-data";
+
+const none = { q: "", team: "", position: "", category: "", favoritesOnly: false };
+const names = (list: typeof characters) => list.map((c) => c.name);
+
+describe("character database", () => {
+  it("has a profile entry for every character", () => {
+    expect(characters.filter((c) => !hasProfile(c.id))).toEqual([]);
+  });
+
+  it("filters by team and position together", () => {
+    const found = filterCharacters(characters, { ...none, team: "Team V", position: "Midfielder" }, []);
+    expect(names(found)).toEqual(["Reo Mikage"]);
+  });
+
+  it("filters by category", () => {
+    expect(names(filterCharacters(characters, { ...none, category: "Staff" }, []))).toEqual([
+      "Anri Teieri",
+    ]);
+  });
+
+  it("shows only favourites when asked", () => {
+    const found = filterCharacters(characters, { ...none, favoritesOnly: true }, ["nagi"]);
+    expect(names(found)).toEqual(["Seishiro Nagi"]);
+  });
+
+  it("sorts names A–Z and puts unrated characters last when sorting by rating", () => {
+    const byName = names(sortCharacters(characters, "name-asc"));
+    expect(byName).toEqual([...byName].sort((a, b) => a.localeCompare(b)));
+    expect(sortCharacters(characters, "rating").at(-1)?.name).toBe("Anri Teieri");
+  });
+
+  it("adds a favourite, and removes it when toggled again", () => {
+    expect(toggleFavorite([], "isagi")).toEqual(["isagi"]);
+    expect(toggleFavorite(["isagi", "rin"], "isagi")).toEqual(["rin"]);
+  });
+});

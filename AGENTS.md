@@ -34,3 +34,5 @@ use the editor.
 - Homepage sections are separate components in `src/components/nexus/`, composed in `src/routes/index.tsx`. Why: reusable across future module routes.
 - The theme is dark-only; tokens and custom utilities (gradients, glows, crest placeholders) are defined in `src/styles.css`. Why: no hard-coded colors in components.
 - Nav items point at homepage section anchors until a module gets its own route; then switch that item to a `<Link>`. Why: modules are built in later phases.
+- Encyclopedia facts per character live in `src/lib/character-profiles.ts`, keyed by character id; a field is filled only when checked against an official source, otherwise omitted so it renders "Not yet added". Why: never invent canon.
+- Module pages are routes under `src/routes/` (e.g. `characters.index.tsx`, `characters.$characterId.tsx`) with filters in URL search params; filter/sort rules live in `src/lib/character-directory.ts`. Why: shareable, testable.

@@ -1,3 +1,6 @@
+import { Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+
 import { galleryCharacters } from "@/lib/nexus-data";
 
 import { Portrait } from "./portrait";
@@ -40,6 +43,15 @@ export function FeaturedCharacters() {
           </li>
         ))}
       </ul>
+      <div className="mt-8 flex justify-center sm:mt-10">
+        <Link
+          to="/characters"
+          className="bg-gradient-nexus shadow-glow inline-flex h-12 items-center gap-2 rounded-lg px-6 font-display text-sm font-semibold tracking-[0.14em] text-primary-foreground uppercase transition-transform duration-200 hover:scale-[1.03] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+        >
+          Open the character database
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </Link>
+      </div>
     </Section>
   );
 }

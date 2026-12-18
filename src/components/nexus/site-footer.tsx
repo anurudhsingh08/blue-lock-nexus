@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/dialog";
 import { navItems } from "@/lib/nexus-data";
 
+import { NavItemLink } from "./nav-link";
 import { Wordmark } from "./site-header";
 
 const infoPages = [
@@ -15,7 +16,7 @@ const infoPages = [
     label: "About",
     body: [
       "Blue Lock Nexus is a fan-made encyclopedia for readers and viewers of Blue Lock: characters, teams, rankings, flashcards, story guides and more.",
-      "This first release is the homepage. The other sections are being built in phases.",
+      "The homepage and the character database are open. The other sections are being built in phases.",
     ],
   },
   {
@@ -59,13 +60,11 @@ export function SiteFooter() {
             </p>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
               {navItems.map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
+                <li key={item.label}>
+                  <NavItemLink
+                    item={item}
                     className="text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    {item.label}
-                  </a>
+                  />
                 </li>
               ))}
             </ul>

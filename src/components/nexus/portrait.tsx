@@ -8,11 +8,14 @@ export function Portrait({
   character,
   className,
   slotLabel = false,
+  priority = false,
 }: {
   character: NexusCharacter;
   className?: string;
   /** Show a "Picture coming soon" note on the empty slot (large slots only). */
   slotLabel?: boolean;
+  /** The first picture a visitor sees on the page: load it straight away. */
+  priority?: boolean;
 }) {
   return (
     <div className={cn("relative shrink-0 overflow-hidden", className)}>
@@ -20,7 +23,8 @@ export function Portrait({
         <img
           src={character.image}
           alt={character.name}
-          loading="lazy"
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
           width={736}
           height={736}
           className="absolute inset-0 size-full object-cover object-top"

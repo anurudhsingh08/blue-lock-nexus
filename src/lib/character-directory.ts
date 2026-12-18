@@ -1,0 +1,80 @@
+// Search, filter and sort rules for the character database page.
+import { getProfile } from "./character-profiles";
+import type { NexusCharacter } from "./nexus-data";
+
+export type DirectoryFilters = {
+  q: string;
+  team: string;
+  position: string;
+  category: string;
+  favoritesOnly: boolean;
+};
+
+export const sortOptions = [
+  { value: "featured", label: "Featured first" },
+  { value: "name-asc", label: "Name A–Z" },
+  { value: "name-desc", label: "Name Z–A" },
+  { value: "height", label: "Height, tallest first" },
+  { value: "rating", label: "Nexus rating (demo)" },
+] as const;
+
+export type SortKey = (typeof sortOptions)[number]["value"];
+
+export function isSortKey(value: string): value is SortKey {
+  return sortOptions.some((o) => o.value === value);
+}
+
+/** Every word typed must appear in the name, Japanese name, nickname, team, position or weapon. */
+function matchesText(c: NexusCharacter, query: string): boolean {
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (terms.length === 0) return true;
+  const p = getProfile(c.id);
+  const haystack =
+    `${c.name} ${p.japaneseName ?? ""} ${p.nickname ?? ""} ${c.team} ${c.position} ${c.trait}`.toLowerCase();
+  return terms.every((t) => haystack.includes(t));
+}
+
+export function filterCharacters(
+  list: NexusCharacter[],
+  filters: DirectoryFilters,
+  favorites: readonly string[],
+): NexusCharacter[] {
+  return list.filter(
+    (c) =>
+      matchesText(c, filters.q) &&
+      (!filters.team || c.team === filters.team) &&
+      (!filters.position || c.position === filters.position) &&
+      (!filters.category || getProfile(c.id).category === filters.category) &&
+      (!filters.favoritesOnly || favorites.includes(c.id)),
+  );
+}
+
+/** Characters without the value being sorted on (no height, no rating) go last. */
+export function sortCharacters(list: NexusCharacter[], sort: SortKey): NexusCharacter[] {
+  const byName = (a: NexusCharacter, b: NexusCharacter) => a.name.localeCompare(b.name);
+  const desc = (a: number | null | undefined, b: number | null | undefined) =>
+    (b ?? -Infinity) - (a ?? -Infinity);
+  switch (sort) {
+    case "name-asc":
+      return [...list].sort(byName);
+    case "name-desc":
+      return [...list].sort((a, b) => byName(b, a));
+    case "height":
+      return [...list].sort(
+        (a, b) => desc(getProfile(a.id).heightCm, getProfile(b.id).heightCm) || byName(a, b),
+      );
+    case "rating":
+      return [...list].sort((a, b) => desc(a.demoRating, b.demoRating) || byName(a, b));
+    case "featured":
+      return list;
+  }
+}
+
+export function uniqueSorted(values: string[]): string[] {
+  return [...new Set(values)].sort((a, b) => a.localeCompare(b));
+}
+
+/** Adds the character to the favourites, or removes it when it is already there. */
+export function toggleFavorite(favorites: readonly string[], id: string): string[] {
+  return favorites.includes(id) ? favorites.filter((f) => f !== id) : [...favorites, id];
+}

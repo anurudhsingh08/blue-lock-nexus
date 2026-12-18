@@ -412,13 +412,16 @@ export const storyArcs: StoryArc[] = [
   },
 ];
 
-export const navItems = [
-  { label: "Home", href: "#home" },
-  { label: "Characters", href: "#characters" },
-  { label: "Teams", href: "#teams" },
-  { label: "Rankings", href: "#rankings" },
-  { label: "Flashcards", href: "#flashcards" },
-  { label: "Story", href: "#story" },
-  { label: "PWC", href: "#pwc" },
-  { label: "Quiz", href: "#quiz" },
-] as const;
+/** A menu entry: a module page once it has one, otherwise a section of the homepage. */
+export type NavItem = { label: string; hash: string } | { label: string; to: "/characters" };
+
+export const navItems: NavItem[] = [
+  { label: "Home", hash: "home" },
+  { label: "Characters", to: "/characters" },
+  { label: "Teams", hash: "teams" },
+  { label: "Rankings", hash: "rankings" },
+  { label: "Flashcards", hash: "flashcards" },
+  { label: "Story", hash: "story" },
+  { label: "PWC", hash: "pwc" },
+  { label: "Quiz", hash: "quiz" },
+];

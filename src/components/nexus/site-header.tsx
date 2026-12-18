@@ -1,7 +1,10 @@
+import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 
 import { navItems } from "@/lib/nexus-data";
+
+import { NavItemLink } from "./nav-link";
 
 export function Wordmark() {
   return (
@@ -29,20 +32,18 @@ export function SiteHeader() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/75 backdrop-blur-xl">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <a href="#home" aria-label="Blue Lock Nexus home" className="shrink-0">
+        <Link to="/" hash="home" aria-label="Blue Lock Nexus home" className="shrink-0">
           <Wordmark />
-        </a>
+        </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {navItems.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
-                >
-                  {item.label}
-                </a>
+              <li key={item.label}>
+                <NavItemLink
+                  item={item}
+                  className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden aria-[current=page]:text-accent"
+                />
               </li>
             ))}
           </ul>
@@ -68,17 +69,17 @@ export function SiteHeader() {
         >
           <ul className="grid grid-cols-2 gap-2">
             {navItems.map((item, i) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
+              <li key={item.label}>
+                <NavItemLink
+                  item={item}
                   onClick={() => setOpen(false)}
-                  className="flex items-center gap-3 rounded-lg border border-border bg-card px-3 py-3 text-sm font-semibold tracking-wide uppercase transition-colors hover:border-accent"
+                  className="flex items-center gap-3 rounded-lg border border-border bg-card px-3 py-3 text-sm font-semibold tracking-wide uppercase transition-colors hover:border-accent aria-[current=page]:border-accent"
                 >
                   <span className="font-display text-xs text-accent">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   {item.label}
-                </a>
+                </NavItemLink>
               </li>
             ))}
           </ul>

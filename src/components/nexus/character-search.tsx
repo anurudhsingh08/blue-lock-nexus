@@ -1,10 +1,11 @@
-import { Search, X } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, Search, X } from "lucide-react";
 import { useState } from "react";
 
 import { characters, searchCharacters } from "@/lib/nexus-data";
 
 import { Portrait } from "./portrait";
-import { PhaseBadge, Section, SectionHeading } from "./section";
+import { Section, SectionHeading } from "./section";
 
 const suggestions = ["Team Z", "Midfielder", "Itoshi", "Speed"];
 
@@ -66,10 +67,12 @@ export function CharacterSearch() {
         {results.length > 0 ? (
           <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {results.map((c) => (
-              <li
-                key={c.id}
-                className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-lg border border-border bg-background/60 p-3 transition-colors hover:border-accent/60"
-              >
+              <li key={c.id}>
+                <Link
+                  to="/characters/$characterId"
+                  params={{ characterId: c.id }}
+                  className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-lg border border-border bg-background/60 p-3 transition-colors hover:border-accent/60 focus-visible:border-accent focus-visible:outline-hidden"
+                >
                 <Portrait character={c} className="size-16 rounded-md text-[11px]" />
                 <div className="min-w-0">
                   <p className="truncate font-display text-sm font-semibold tracking-wide uppercase">
@@ -79,6 +82,7 @@ export function CharacterSearch() {
                     {c.position} · {c.team} · {c.trait}
                   </p>
                 </div>
+                </Link>
               </li>
             ))}
           </ul>
@@ -92,7 +96,13 @@ export function CharacterSearch() {
         )}
 
         <div className="mt-6 flex justify-center sm:justify-start">
-          <PhaseBadge>Full character profiles arrive in the next phase</PhaseBadge>
+          <Link
+            to="/characters"
+            className="inline-flex items-center gap-2 rounded-full border border-accent/50 bg-accent/10 px-4 py-2 text-sm font-semibold text-accent transition-colors hover:bg-accent/20 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+          >
+            Filters and full profiles in the character database
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </Section>

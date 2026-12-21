@@ -78,3 +78,33 @@ export function uniqueSorted(values: string[]): string[] {
 export function toggleFavorite(favorites: readonly string[], id: string): string[] {
   return favorites.includes(id) ? favorites.filter((f) => f !== id) : [...favorites, id];
 }
+
+/** Other characters listed under the same team in this database. */
+export function teammatesOf(c: NexusCharacter, list: NexusCharacter[]): NexusCharacter[] {
+  return list.filter((o) => o.id !== c.id && o.team === c.team);
+}
+
+export type RelatedCharacter = { character: NexusCharacter; reason: string };
+
+/** Related characters: important relationships first, then rivals, then teammates. Each appears once. */
+export function relatedCharacters(
+  c: NexusCharacter,
+  list: NexusCharacter[],
+  limit = 6,
+): RelatedCharacter[] {
+  const p = getProfile(c.id);
+  const candidates: { id: string; reason: string }[] = [
+    ...(p.relationships ?? []).map((r) => ({ id: r.id, reason: r.note })),
+    ...(p.rivals ?? []).map((id) => ({ id, reason: "Rival" })),
+    ...teammatesOf(c, list).map((t) => ({ id: t.id, reason: `Also listed under ${c.team}` })),
+  ];
+  const seen = new Set<string>([c.id]);
+  const related: RelatedCharacter[] = [];
+  for (const { id, reason } of candidates) {
+    const character = list.find((o) => o.id === id);
+    if (!character || seen.has(id)) continue;
+    seen.add(id);
+    related.push({ character, reason });
+  }
+  return related.slice(0, limit);
+}

@@ -5,16 +5,28 @@ import {
   useRouter,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { FavoriteButton } from "@/components/nexus/favorite-button";
-import { Portrait } from "@/components/nexus/portrait";
+import {
+  CharacterChips,
+  PreviousNext,
+  RelatedCharacters,
+} from "@/components/nexus/profile/character-links";
+import { BackToDatabase, ProfileHero } from "@/components/nexus/profile/profile-hero";
+import {
+  BulletList,
+  ChipList,
+  FactGrid,
+  InfoCard,
+  ProfileSection,
+  StatTile,
+  Unknown,
+} from "@/components/nexus/profile/profile-parts";
 import { SiteFooter } from "@/components/nexus/site-footer";
 import { SiteHeader } from "@/components/nexus/site-header";
-import { SourceBadge, type SourceKind } from "@/components/nexus/source-badge";
+import { relatedCharacters, teammatesOf } from "@/lib/character-directory";
 import { getProfile } from "@/lib/character-profiles";
-import { characters, galleryCharacters } from "@/lib/nexus-data";
+import { characters, galleryCharacters, rankByDemoRating } from "@/lib/nexus-data";
 
 export const Route = createFileRoute("/characters/$characterId")({
   loader: ({ params }) => {
@@ -60,55 +72,14 @@ function Shell({ children }: { children: ReactNode }) {
   );
 }
 
-function BackLink() {
-  return (
-    <Link
-      to="/characters"
-      className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-accent"
-    >
-      <ArrowLeft className="size-4" aria-hidden="true" />
-      All characters
-    </Link>
-  );
-}
-
-function Missing() {
-  return <span className="text-muted-foreground/70 italic">Not yet added</span>;
-}
-
-function ProfileSection({
-  title,
-  source,
-  children,
-}: {
-  title: string;
-  source: SourceKind;
-  children: ReactNode;
-}) {
-  return (
-    <section className="nexus-reveal rounded-2xl border border-border bg-card p-5 shadow-soft sm:p-6">
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-        <h2 className="truncate text-lg font-bold tracking-wide uppercase">{title}</h2>
-        <SourceBadge kind={source} />
-      </div>
-      <div className="mt-4 text-sm leading-relaxed text-foreground/90 sm:text-base">{children}</div>
-    </section>
-  );
-}
-
-function CharacterLink({ id }: { id: string }) {
-  const other = characters.find((c) => c.id === id);
-  if (!other) return null;
-  return (
-    <Link
-      to="/characters/$characterId"
-      params={{ characterId: other.id }}
-      className="font-semibold text-accent underline-offset-4 hover:underline"
-    >
-      {other.name}
-    </Link>
-  );
-}
+const sectionLinks = [
+  { id: "basics", label: "Basics" },
+  { id: "football", label: "Football" },
+  { id: "story", label: "Story" },
+  { id: "relationships", label: "Relationships" },
+  { id: "career", label: "Career" },
+  { id: "related", label: "Related" },
+] as const;
 
 function CharacterProfilePage() {
   const { character: c } = Route.useLoaderData();
@@ -117,236 +88,211 @@ function CharacterProfilePage() {
   const previous = index > 0 ? galleryCharacters[index - 1] : undefined;
   const next = index >= 0 ? galleryCharacters[index + 1] : undefined;
 
-  const facts: { label: string; value: string | undefined; lang?: string }[] = [
-    { label: "Name", value: c.name },
-    { label: "Japanese name", value: p.japaneseName, lang: "ja" },
-    { label: "Nickname", value: p.nickname },
-    { label: "Age", value: p.age },
-    { label: "Birthday", value: p.birthday },
-    { label: "Height", value: p.heightCm ? `${p.heightCm} cm` : undefined },
-    { label: "Nationality", value: p.nationality },
-    { label: "Position", value: c.position },
-    { label: "Team", value: c.team },
-    { label: "Weapon", value: c.trait },
-    { label: "Voice actor (Japanese)", value: p.voiceActor },
-  ];
+  const byId = (id: string) => characters.find((o) => o.id === id);
+  const rivals = (p.rivals ?? []).flatMap((id) => {
+    const character = byId(id);
+    return character ? [{ character }] : [];
+  });
+  const relationships = (p.relationships ?? []).flatMap((r) => {
+    const character = byId(r.id);
+    return character ? [{ character, note: r.note }] : [];
+  });
+  const teammates = teammatesOf(c, characters).map((character) => ({ character }));
+  const related = relatedCharacters(c, characters);
+
+  const ranked = rankByDemoRating(characters);
+  const demoRank = ranked.findIndex((r) => r.id === c.id) + 1;
 
   return (
     <Shell>
-      <BackLink />
+      <BackToDatabase />
+      <ProfileHero character={c} profile={p} />
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12">
-        <div className="nexus-rise lg:sticky lg:top-24 lg:self-start">
-          <Portrait
-            character={c}
-            slotLabel
-            priority
-            className="shadow-glow aspect-square w-full rounded-2xl border border-border text-5xl"
+      <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <StatTile
+          label="Height"
+          value={p.heightCm ? `${p.heightCm} cm` : <Unknown />}
+          source="canon"
+        />
+        <StatTile label="Birthday" value={p.birthday ?? <Unknown />} source="canon" />
+        <StatTile
+          label="Nexus rating"
+          value={c.demoRating ?? "—"}
+          note={c.demoRating === null ? "Staff are not rated." : "Sample number, not official."}
+          source="fan"
+        />
+        <StatTile
+          label="Nexus rank"
+          value={demoRank > 0 ? `#${demoRank}` : "—"}
+          note={demoRank > 0 ? `Of ${ranked.length} in the demo rankings.` : "Staff are not ranked."}
+          source="fan"
+        />
+      </div>
+
+      <nav
+        aria-label="Profile sections"
+        className="sticky top-16 z-20 -mx-4 mt-6 overflow-x-auto border-y border-border bg-background/85 px-4 py-2 backdrop-blur-md sm:mx-0 sm:rounded-full sm:border sm:px-2"
+      >
+        <ul className="flex w-max gap-1">
+          {sectionLinks.map((s) => (
+            <li key={s.id}>
+              <Link
+                to="/characters/$characterId"
+                params={{ characterId: c.id }}
+                hash={s.id}
+                className="font-display inline-flex h-9 items-center rounded-full px-3.5 text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:bg-accent/10 hover:text-accent"
+              >
+                {s.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <ProfileSection id="basics" index="01" title="Basic information">
+        <InfoCard title="Profile facts" source="canon" wide>
+          <FactGrid
+            facts={[
+              { label: "Birthday", value: p.birthday },
+              { label: "Age", value: p.age },
+              { label: "Height", value: p.heightCm ? `${p.heightCm} cm` : undefined },
+              { label: "Nationality", value: p.nationality },
+              { label: "Dominant foot", value: p.dominantFoot },
+              { label: "Position", value: c.position },
+            ]}
           />
-          <div className="mt-4 rounded-2xl border border-border bg-card p-5">
-            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-              <p className="font-display text-sm font-semibold tracking-[0.18em] uppercase">
-                Nexus rating
+        </InfoCard>
+      </ProfileSection>
+
+      <ProfileSection id="football" index="02" title="Football profile">
+        <InfoCard title="Main weapon" source="canon">
+          <p className="font-display text-xl font-bold text-accent uppercase">{c.trait}</p>
+        </InfoCard>
+        <InfoCard title="Abilities" source="canon">
+          <ChipList items={p.abilities} />
+        </InfoCard>
+        <InfoCard title="Playing style" source="summary" wide>
+          {p.playingStyle ?? <Unknown />}
+        </InfoCard>
+        <InfoCard title="Strengths" source="summary">
+          <BulletList items={p.strengths} />
+        </InfoCard>
+        <InfoCard title="Weaknesses" source="summary">
+          <BulletList items={p.weaknesses} />
+        </InfoCard>
+        <InfoCard title="Special skills" source="canon" wide>
+          <ChipList items={p.specialSkills} />
+        </InfoCard>
+      </ProfileSection>
+
+      <ProfileSection id="story" index="03" title="Personality and story">
+        <InfoCard title="Personality" source="summary">
+          {p.personality ?? <Unknown />}
+        </InfoCard>
+        <InfoCard title="Background" source="summary">
+          {p.biography ?? c.blurb}
+        </InfoCard>
+        <InfoCard title="Character development" source="summary">
+          {p.development ?? <Unknown />}
+        </InfoCard>
+        <InfoCard title="Important story moments" source="summary">
+          <BulletList items={p.storyMoments} />
+        </InfoCard>
+      </ProfileSection>
+
+      <ProfileSection id="relationships" index="04" title="Relationships">
+        <InfoCard title="Rivals" source="canon">
+          <CharacterChips people={rivals} />
+        </InfoCard>
+        <InfoCard title="Important relationships" source="canon">
+          <CharacterChips people={relationships} />
+        </InfoCard>
+        <InfoCard title="Teammates" source="fan" wide>
+          {teammates.length > 0 ? (
+            <>
+              <div className="sm:max-w-md">
+                <CharacterChips people={teammates} />
+              </div>
+              <p className="mt-3 text-sm text-muted-foreground">
+                Characters this database lists under {c.team}. Not a full official squad list.
               </p>
-              <SourceBadge kind="fan" />
-            </div>
-            {c.demoRating === null ? (
-              <p className="mt-3 text-sm text-muted-foreground">Not rated: staff are not ranked.</p>
-            ) : (
-              <>
-                <p className="mt-2 font-display text-4xl font-bold tabular-nums">{c.demoRating}</p>
-                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-secondary" aria-hidden="true">
-                  <div
-                    className="bg-gradient-nexus h-full rounded-full"
-                    style={{ width: `${c.demoRating}%` }}
-                  />
-                </div>
-                <p className="mt-3 text-xs text-muted-foreground">
-                  A sample number made up for this site. Not an official statistic.
-                </p>
-              </>
-            )}
-          </div>
-        </div>
+            </>
+          ) : (
+            <Unknown />
+          )}
+        </InfoCard>
+      </ProfileSection>
 
-        <div className="min-w-0 space-y-5">
-          <header className="nexus-rise">
-            <p className="font-display text-xs font-semibold tracking-[0.3em] text-accent uppercase">
-              {p.category}
-            </p>
-            <h1 className="mt-2 text-4xl font-bold tracking-tight text-balance uppercase sm:text-5xl">
-              {c.name}
-            </h1>
-            {p.japaneseName ? (
-              <p lang="ja" className="mt-1 text-lg text-muted-foreground">
-                {p.japaneseName}
+      <ProfileSection id="career" index="05" title="Career and history">
+        <InfoCard title="Teams" source="canon">
+          <BulletList items={p.teamHistory} />
+          <p className="mt-3 text-sm text-muted-foreground">
+            Listed in this database under {c.team}.
+          </p>
+        </InfoCard>
+        <InfoCard title="Matches" source="canon">
+          <BulletList items={p.matches} />
+        </InfoCard>
+        <InfoCard title="Ranking history" source="canon">
+          <BulletList
+            items={
+              p.rankingHistory ?? (p.canonRanking ? [p.canonRanking] : undefined)
+            }
+          />
+          <p className="mt-3 text-sm text-muted-foreground">
+            The Nexus rating and rank above are fan-made demo data, not rankings from the story.
+          </p>
+        </InfoCard>
+        <InfoCard title="Voice actor (Japanese)" source="canon">
+          {p.voiceActor ?? <Unknown />}
+        </InfoCard>
+        <InfoCard title="Anime appearances" source="canon">
+          <BulletList items={nonEmpty(p.appearances?.filter((a) => !isManga(a)))} />
+        </InfoCard>
+        <InfoCard title="Manga appearances" source="canon">
+          <BulletList items={nonEmpty(p.appearances?.filter(isManga))} />
+        </InfoCard>
+        <InfoCard title="PWC information" source="canon" wide>
+          {p.pwc ? (
+            <>
+              <p>{p.pwc}</p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Cards and in-game stats: <Unknown />
               </p>
-            ) : null}
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              {[c.position, c.team, c.trait].map((chip) => (
-                <span
-                  key={chip}
-                  className="rounded-md border border-border bg-secondary px-2.5 py-1 text-xs font-semibold tracking-wide uppercase"
-                >
-                  {chip}
-                </span>
-              ))}
-            </div>
-            <div className="mt-5">
-              <FavoriteButton characterId={c.id} characterName={c.name} withLabel />
-            </div>
-          </header>
+            </>
+          ) : (
+            <Unknown />
+          )}
+        </InfoCard>
+      </ProfileSection>
 
-          <ProfileSection title="Profile" source="canon">
-            <dl className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
-              {facts.map((f) => (
-                <div key={f.label} className="border-b border-border pb-3">
-                  <dt className="font-display text-[11px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
-                    {f.label}
-                  </dt>
-                  <dd className="mt-1 font-medium" {...(f.lang && f.value ? { lang: f.lang } : {})}>
-                    {f.value ?? <Missing />}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </ProfileSection>
-
-          <ProfileSection title="Abilities" source="canon">
-            {p.abilities?.length ? (
-              <ul className="flex flex-wrap gap-2">
-                {p.abilities.map((a) => (
-                  <li
-                    key={a}
-                    className="rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-sm font-semibold text-accent"
-                  >
-                    {a}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <Missing />
-            )}
-          </ProfileSection>
-
-          <ProfileSection title="Playing style" source="summary">
-            {p.playingStyle ?? <Missing />}
-          </ProfileSection>
-
-          <ProfileSection title="Personality" source="summary">
-            {p.personality ?? <Missing />}
-          </ProfileSection>
-
-          <ProfileSection title="Biography" source="summary">
-            {p.biography ?? c.blurb}
-          </ProfileSection>
-
-          <ProfileSection title="Rivals" source="canon">
-            {p.rivals?.length ? (
-              <ul className="flex flex-wrap gap-x-5 gap-y-2">
-                {p.rivals.map((id) => (
-                  <li key={id}>
-                    <CharacterLink id={id} />
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <Missing />
-            )}
-          </ProfileSection>
-
-          <ProfileSection title="Relationships" source="canon">
-            {p.relationships?.length ? (
-              <ul className="space-y-2">
-                {p.relationships.map((r) => (
-                  <li key={r.id}>
-                    <CharacterLink id={r.id} />
-                    <span className="text-muted-foreground"> — {r.note}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <Missing />
-            )}
-          </ProfileSection>
-
-          <ProfileSection title="Rankings" source="canon">
-            <p>
-              <span className="text-muted-foreground">Ranking in the story: </span>
-              {p.canonRanking ?? <Missing />}
-            </p>
-            <p className="mt-2 text-sm text-muted-foreground">
-              The Nexus rating beside the picture is fan-made demo data, not a ranking from the
-              story.
-            </p>
-          </ProfileSection>
-
-          <ProfileSection title="Anime and manga appearances" source="canon">
-            {p.appearances?.length ? (
-              <>
-                <ul className="list-disc space-y-1 pl-5">
-                  {p.appearances.map((a) => (
-                    <li key={a}>{a}</li>
-                  ))}
-                </ul>
-                <p className="mt-3 text-sm text-muted-foreground">
-                  Only appearances checked so far are listed, so this may be incomplete.
-                </p>
-              </>
-            ) : (
-              <Missing />
-            )}
-          </ProfileSection>
-
-          <ProfileSection title="PWC information" source="canon">
-            {p.pwc ? (
-              <>
-                <p>{p.pwc}</p>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Cards and in-game stats: <Missing />
-                </p>
-              </>
-            ) : (
-              <Missing />
-            )}
-          </ProfileSection>
-
-          <nav aria-label="More characters" className="grid grid-cols-2 gap-3 pt-2">
-            {previous ? (
-              <Link
-                to="/characters/$characterId"
-                params={{ characterId: previous.id }}
-                className="rounded-xl border border-border bg-card p-4 transition-colors hover:border-accent/60"
-              >
-                <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                  <ArrowLeft className="size-3.5" aria-hidden="true" /> Previous
-                </span>
-                <span className="mt-1 block truncate font-display text-sm font-semibold uppercase">
-                  {previous.name}
-                </span>
-              </Link>
-            ) : (
-              <span />
-            )}
-            {next ? (
-              <Link
-                to="/characters/$characterId"
-                params={{ characterId: next.id }}
-                className="rounded-xl border border-border bg-card p-4 text-right transition-colors hover:border-accent/60"
-              >
-                <span className="flex items-center justify-end gap-1 text-xs text-muted-foreground">
-                  Next <ArrowRight className="size-3.5" aria-hidden="true" />
-                </span>
-                <span className="mt-1 block truncate font-display text-sm font-semibold uppercase">
-                  {next.name}
-                </span>
-              </Link>
-            ) : null}
-          </nav>
+      <section id="related" aria-labelledby="related-title" className="scroll-mt-36 pt-12 sm:pt-16">
+        <div className="nexus-reveal grid grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-3 sm:gap-4">
+          <span className="font-display text-sm font-semibold text-accent tabular-nums">06</span>
+          <h2 id="related-title" className="text-xl font-bold tracking-wide uppercase sm:text-2xl">
+            Related characters
+          </h2>
+          <span className="h-px bg-linear-to-r from-accent/70 to-transparent" aria-hidden="true" />
         </div>
+        <div className="mt-5 sm:mt-6">
+          <RelatedCharacters related={related} />
+        </div>
+      </section>
+
+      <div className="mt-12 space-y-5 border-t border-border pt-8">
+        <PreviousNext previous={previous} next={next} />
+        <BackToDatabase />
       </div>
     </Shell>
   );
+}
+
+function isManga(appearance: string) {
+  return appearance.toLowerCase().includes("manga");
+}
+
+function nonEmpty(items: string[] | undefined) {
+  return items?.length ? items : undefined;
 }
 
 function ProfilePending() {
@@ -376,7 +322,7 @@ function ProfileNotFound() {
           There is no character filed under “{characterId}” yet.
         </p>
         <div className="mt-5">
-          <BackLink />
+          <BackToDatabase />
         </div>
       </div>
     </Shell>

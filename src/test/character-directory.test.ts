@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { filterCharacters, sortCharacters, toggleFavorite } from "@/lib/character-directory";
+import {
+  filterCharacters,
+  relatedCharacters,
+  sortCharacters,
+  teammatesOf,
+  toggleFavorite,
+} from "@/lib/character-directory";
 import { hasProfile } from "@/lib/character-profiles";
 import { characters } from "@/lib/nexus-data";
 
@@ -37,5 +43,22 @@ describe("character database", () => {
   it("adds a favourite, and removes it when toggled again", () => {
     expect(toggleFavorite([], "isagi")).toEqual(["isagi"]);
     expect(toggleFavorite(["isagi", "rin"], "isagi")).toEqual(["rin"]);
+  });
+});
+
+describe("character profile links", () => {
+  const byId = (id: string) => {
+    const c = characters.find((x) => x.id === id);
+    if (!c) throw new Error(`missing ${id}`);
+    return c;
+  };
+
+  it("lists teammates from the same team, without the character itself", () => {
+    expect(names(teammatesOf(byId("nagi"), characters))).toEqual(["Reo Mikage"]);
+  });
+
+  it("orders related characters: relationships, then rivals, then teammates, each once", () => {
+    const ids = relatedCharacters(byId("isagi"), characters).map((r) => r.character.id);
+    expect(ids).toEqual(["bachira", "rin", "kaiser", "barou", "chigiri", "kunigami"]);
   });
 });

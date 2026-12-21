@@ -1,6 +1,6 @@
 // Encyclopedia details for each character, keyed by the id used in nexus-data.ts.
 // Only facts checked against official sources are filled in; anything left out
-// shows as "Not yet added" on the profile page. Never guess a value here.
+// shows as "Unknown" on the profile page. Never guess a value here.
 
 export type CharacterCategory =
   | "Blue Lock player"
@@ -33,6 +33,19 @@ export type CharacterProfile = {
   /** Japanese voice actor in the TV anime. */
   voiceActor?: string;
   pwc?: string;
+  /** Where the character stands in the story (for example active or eliminated). */
+  status?: string;
+  dominantFoot?: string;
+  strengths?: string[];
+  weaknesses?: string[];
+  specialSkills?: string[];
+  /** Fan-written summary of how the character changes. */
+  development?: string;
+  storyMoments?: string[];
+  /** Teams played for, in story order. */
+  teamHistory?: string[];
+  matches?: string[];
+  rankingHistory?: string[];
 };
 
 const MANGA = "Blue Lock (manga)";
@@ -46,6 +59,17 @@ const PWC_ROSTER =
 const profiles: Record<string, CharacterProfile> = {
   isagi: {
     category: "Blue Lock player",
+    teamHistory: ["Team Z (First Selection)", "Blue Lock Eleven (U-20 match)", "Bastard München (Neo Egoist League)"],
+    matches: ["Blue Lock Eleven vs Japan U-20"],
+    rankingHistory: ["Ranked 299th of 300 on entering Blue Lock"],
+    development:
+      "Starts as a forward who passes when he could shoot, and grows into an egoist who hunts the goal himself.",
+    storyMoments: [
+      "Passes instead of shooting in his prefectural final.",
+      "Enters Blue Lock among the lowest-ranked forwards and is placed in Team Z.",
+      "Discovers his spatial awareness and direct shot with Team Z.",
+      "Scores the deciding goal against Japan U-20.",
+    ],
     japaneseName: "潔 世一",
     age: "16 at the start of the story",
     birthday: "April 1",
@@ -66,6 +90,7 @@ const profiles: Record<string, CharacterProfile> = {
   },
   rin: {
     category: "Blue Lock player",
+    matches: ["Blue Lock Eleven vs Japan U-20"],
     japaneseName: "糸師 凛",
     birthday: "September 9",
     heightCm: 186,
@@ -81,6 +106,11 @@ const profiles: Record<string, CharacterProfile> = {
   },
   bachira: {
     category: "Blue Lock player",
+    teamHistory: ["Team Z (First Selection)"],
+    storyMoments: [
+      "Isolated by football as a child, he imagines a 'monster' to play alongside.",
+      "Meets Isagi in Team Z, who becomes his partner.",
+    ],
     japaneseName: "蜂楽 廻",
     birthday: "August 8",
     heightCm: 176,
@@ -97,6 +127,7 @@ const profiles: Record<string, CharacterProfile> = {
   },
   nagi: {
     category: "Blue Lock player",
+    teamHistory: ["Team V (First Selection)"],
     japaneseName: "凪 誠士郎",
     birthday: "May 6",
     heightCm: 190,
@@ -112,6 +143,7 @@ const profiles: Record<string, CharacterProfile> = {
   },
   barou: {
     category: "Blue Lock player",
+    teamHistory: ["Team X (First Selection)"],
     japaneseName: "馬狼 照英",
     nickname: "King (self-proclaimed)",
     birthday: "June 27",
@@ -127,6 +159,8 @@ const profiles: Record<string, CharacterProfile> = {
   },
   chigiri: {
     category: "Blue Lock player",
+    teamHistory: ["Team Z (First Selection)"],
+    storyMoments: ["Runs at full speed again after a serious knee injury."],
     japaneseName: "千切 豹馬",
     birthday: "December 23",
     heightCm: 177,
@@ -139,6 +173,8 @@ const profiles: Record<string, CharacterProfile> = {
   },
   kunigami: {
     category: "Blue Lock player",
+    dominantFoot: "Left",
+    teamHistory: ["Team Z (First Selection)"],
     japaneseName: "國神 錬介",
     birthday: "March 11",
     heightCm: 188,
@@ -151,6 +187,7 @@ const profiles: Record<string, CharacterProfile> = {
   },
   reo: {
     category: "Blue Lock player",
+    teamHistory: ["Team V (First Selection)"],
     japaneseName: "御影 玲王",
     birthday: "August 12",
     heightCm: 185,
@@ -178,6 +215,8 @@ const profiles: Record<string, CharacterProfile> = {
   },
   sae: {
     category: "Japan U-20 player",
+    teamHistory: ["Japan U-20"],
+    matches: ["Blue Lock Eleven vs Japan U-20"],
     japaneseName: "糸師 冴",
     birthday: "October 10",
     heightCm: 180,
@@ -191,6 +230,8 @@ const profiles: Record<string, CharacterProfile> = {
   },
   aiku: {
     category: "Japan U-20 player",
+    teamHistory: ["Japan U-20"],
+    matches: ["Blue Lock Eleven vs Japan U-20"],
     japaneseName: "オリヴァ・愛空",
     birthday: "June 30",
     heightCm: 190,
@@ -202,6 +243,7 @@ const profiles: Record<string, CharacterProfile> = {
   },
   kaiser: {
     category: "World player",
+    teamHistory: ["Bastard München (Neo Egoist League)"],
     japaneseName: "ミヒャエル・カイザー",
     nationality: "Germany",
     abilities: ["Kaiser Impact"],
@@ -223,6 +265,7 @@ const profiles: Record<string, CharacterProfile> = {
   },
   hiori: {
     category: "Blue Lock player",
+    teamHistory: ["Bastard München (Neo Egoist League)"],
     japaneseName: "氷織 羊",
     birthday: "November 30",
     heightCm: 183,
@@ -236,6 +279,8 @@ const profiles: Record<string, CharacterProfile> = {
   },
   sendou: {
     category: "Japan U-20 player",
+    teamHistory: ["Japan U-20"],
+    matches: ["Blue Lock Eleven vs Japan U-20"],
     japaneseName: "閃堂 秋人",
     birthday: "October 7",
     heightCm: 181,
@@ -246,6 +291,7 @@ const profiles: Record<string, CharacterProfile> = {
   },
   niko: {
     category: "Blue Lock player",
+    teamHistory: ["Team Y (First Selection)"],
     japaneseName: "二子 一揮",
     birthday: "February 5",
     heightCm: 173,
@@ -270,6 +316,7 @@ const profiles: Record<string, CharacterProfile> = {
   },
   yukimiya: {
     category: "Blue Lock player",
+    teamHistory: ["Bastard München (Neo Egoist League)"],
     japaneseName: "雪宮 剣優",
     birthday: "April 28",
     heightCm: 184,

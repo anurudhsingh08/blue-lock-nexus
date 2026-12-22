@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { Menu, Search, X } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import { navItems } from "@/lib/nexus-data";
 
@@ -29,6 +29,15 @@ export function Wordmark() {
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/75 backdrop-blur-xl">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
@@ -49,23 +58,43 @@ export function SiteHeader() {
           </ul>
         </nav>
 
+        <div className="flex shrink-0 items-center gap-2 lg:hidden">
+          <Link
+            to="/characters"
+            aria-label="Search the character database"
+            onClick={() => setOpen(false)}
+            className="inline-flex size-11 items-center justify-center rounded-md border border-border bg-secondary text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+          >
+            <Search className="size-5" aria-hidden="true" />
+          </Link>
+          <button
+            type="button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((v) => !v)}
+            className="inline-flex size-11 items-center justify-center rounded-md border border-border bg-secondary text-foreground transition-colors hover:border-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
+      </div>
+
+      {open ? (
         <button
           type="button"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          onClick={() => setOpen((v) => !v)}
-          className="inline-flex size-10 items-center justify-center rounded-md border border-border bg-secondary text-foreground transition-colors hover:border-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden lg:hidden"
-        >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
-      </div>
+          aria-label="Close menu"
+          tabIndex={-1}
+          onClick={() => setOpen(false)}
+          className="fixed inset-x-0 top-16 bottom-0 -z-10 bg-background/70 backdrop-blur-sm lg:hidden"
+        />
+      ) : null}
 
       {open ? (
         <nav
           id="mobile-menu"
           aria-label="Mobile"
-          className="border-t border-border bg-background/95 px-4 pt-2 pb-5 lg:hidden"
+          className="nexus-rise max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-background px-4 pt-3 pb-5 lg:hidden"
         >
           <ul className="grid grid-cols-2 gap-2">
             {navItems.map((item, i) => (
@@ -73,7 +102,7 @@ export function SiteHeader() {
                 <NavItemLink
                   item={item}
                   onClick={() => setOpen(false)}
-                  className="flex items-center gap-3 rounded-lg border border-border bg-card px-3 py-3 text-sm font-semibold tracking-wide uppercase transition-colors hover:border-accent aria-[current=page]:border-accent"
+                  className="flex items-center gap-3 rounded-lg border border-border bg-card px-3 py-3.5 text-sm font-semibold tracking-wide uppercase transition-colors hover:border-accent active:bg-secondary aria-[current=page]:border-accent aria-[current=page]:text-accent"
                 >
                   <span className="font-display text-xs text-accent">
                     {String(i + 1).padStart(2, "0")}

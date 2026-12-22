@@ -26,7 +26,7 @@ import { SiteFooter } from "@/components/nexus/site-footer";
 import { SiteHeader } from "@/components/nexus/site-header";
 import { relatedCharacters, teammatesOf } from "@/lib/character-directory";
 import { getProfile } from "@/lib/character-profiles";
-import { characters, galleryCharacters, rankByDemoRating } from "@/lib/nexus-data";
+import { alphabeticalCharacters, characters, rankByDemoRating } from "@/lib/nexus-data";
 
 export const Route = createFileRoute("/characters/$characterId")({
   loader: ({ params }) => {
@@ -84,9 +84,9 @@ const sectionLinks = [
 function CharacterProfilePage() {
   const { character: c } = Route.useLoaderData();
   const p = getProfile(c.id);
-  const index = galleryCharacters.findIndex((g) => g.id === c.id);
-  const previous = index > 0 ? galleryCharacters[index - 1] : undefined;
-  const next = index >= 0 ? galleryCharacters[index + 1] : undefined;
+  const index = alphabeticalCharacters.findIndex((g) => g.id === c.id);
+  const previous = index > 0 ? alphabeticalCharacters[index - 1] : undefined;
+  const next = index >= 0 ? alphabeticalCharacters[index + 1] : undefined;
 
   const byId = (id: string) => characters.find((o) => o.id === id);
   const rivals = (p.rivals ?? []).flatMap((id) => {

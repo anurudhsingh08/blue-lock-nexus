@@ -31,8 +31,8 @@ export function CharacterCard({ character: c }: { character: NexusCharacter }) {
             {profile.category}
           </span>
         </div>
-        <div className="p-4 sm:p-5">
-          <h2 className="font-display text-base leading-tight font-bold tracking-wide uppercase sm:text-lg">
+        <div className="p-3 sm:p-5">
+          <h2 className="font-display text-sm leading-tight font-bold tracking-wide break-words uppercase sm:text-lg">
             {c.name}
           </h2>
           {profile.japaneseName ? (
@@ -40,7 +40,7 @@ export function CharacterCard({ character: c }: { character: NexusCharacter }) {
               {profile.japaneseName}
             </p>
           ) : null}
-          <p className="mt-2 text-xs font-medium text-accent sm:text-sm">
+          <p className="mt-1.5 text-xs font-medium text-accent sm:mt-2 sm:text-sm">
             {c.position} · {c.team}
           </p>
           <div className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">

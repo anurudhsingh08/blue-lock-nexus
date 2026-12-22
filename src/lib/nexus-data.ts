@@ -34,7 +34,8 @@ export type NexusCharacter = {
   image?: string;
 };
 
-export const characters: NexusCharacter[] = [
+/** The first line-up, shown in the homepage gallery. */
+const coreCharacters: NexusCharacter[] = [
   {
     id: "isagi",
     name: "Yoichi Isagi",
@@ -263,10 +264,174 @@ export const characters: NexusCharacter[] = [
   },
 ];
 
-export const featuredCharacters = characters.filter((c) => c.featured);
+/** Added after the first line-up; no pictures supplied yet. */
+const additionalCharacters: NexusCharacter[] = [
+  {
+    id: "ego",
+    name: "Jinpachi Ego",
+    position: "Staff",
+    team: "Japan Football Union",
+    trait: "Striker training",
+    blurb: "The coach given full control of the Blue Lock project, set on creating the world's best striker.",
+    hue: 200,
+    featured: false,
+    demoRating: null,
+  },
+  {
+    id: "gagamaru",
+    name: "Gin Gagamaru",
+    position: "Goalkeeper",
+    team: "Blue Lock",
+    trait: "Acrobatic reflexes",
+    blurb: "A Team Z forward with wild, spring-like movement who later takes over in goal for Blue Lock.",
+    hue: 120,
+    featured: false,
+    demoRating: 86,
+  },
+  {
+    id: "raichi",
+    name: "Jingo Raichi",
+    position: "Forward",
+    team: "Team Z",
+    trait: "Shooting technique and physical strength",
+    blurb: "A loud, aggressive Team Z player whose motto is 'sexy football'.",
+    hue: 50,
+    featured: false,
+    demoRating: 84,
+  },
+  {
+    id: "kuon",
+    name: "Wataru Kuon",
+    position: "Forward",
+    team: "Team Z",
+    trait: "Jumping power",
+    blurb: "Team Z's organiser, who plans their tactics and wins the ball in the air.",
+    hue: 170,
+    featured: false,
+    demoRating: 80,
+  },
+  {
+    id: "igarashi",
+    name: "Gurimu Igarashi",
+    position: "Forward",
+    team: "Team Z",
+    trait: "Drawing fouls",
+    blurb: "The son of a temple family, fighting to stay in Blue Lock so he does not have to inherit it.",
+    hue: 70,
+    featured: false,
+    demoRating: 76,
+  },
+  {
+    id: "imamura",
+    name: "Yudai Imamura",
+    position: "Forward",
+    team: "Team Z",
+    trait: "Speed and technique",
+    blurb: "A talkative Team Z forward who relies on his speed and technique.",
+    hue: 320,
+    featured: false,
+    demoRating: 78,
+  },
+  {
+    id: "naruhaya",
+    name: "Asahi Naruhaya",
+    position: "Forward",
+    team: "Team Z",
+    trait: "Runs behind the defence",
+    blurb: "A small Team Z forward who plays for his family and times his runs behind the back line.",
+    hue: 265,
+    featured: false,
+    demoRating: 79,
+  },
+  {
+    id: "iemon",
+    name: "Okuhito Iemon",
+    position: "Goalkeeper",
+    team: "Team Z",
+    trait: "Weapon unknown",
+    blurb: "The dependable Team Z member who agrees to play in goal for the team.",
+    hue: 100,
+    featured: false,
+    demoRating: 77,
+  },
+  {
+    id: "kira",
+    name: "Ryosuke Kira",
+    position: "Forward",
+    team: "Team Z",
+    trait: "Weapon unknown",
+    blurb: "A highly rated young striker whom Isagi meets on the way to Blue Lock.",
+    hue: 55,
+    featured: false,
+    demoRating: 75,
+  },
+  {
+    id: "zantetsu",
+    name: "Zantetsu Tsurugi",
+    position: "Forward",
+    team: "Team V",
+    trait: "Acceleration",
+    blurb: "Team V's third star next to Nagi and Reo, proud of his explosive first steps.",
+    hue: 210,
+    featured: false,
+    demoRating: 85,
+  },
+  {
+    id: "aryu",
+    name: "Jyubei Aryu",
+    position: "Forward",
+    team: "Blue Lock",
+    trait: "Long reach",
+    blurb: "A tall, long-limbed player who judges everything by how stylish it is.",
+    hue: 290,
+    featured: false,
+    demoRating: 87,
+  },
+  {
+    id: "tokimitsu",
+    name: "Aoshi Tokimitsu",
+    position: "Forward",
+    team: "Blue Lock",
+    trait: "Physical strength",
+    blurb: "An anxious, self-doubting player with overwhelming strength and stamina.",
+    hue: 235,
+    featured: false,
+    demoRating: 87,
+  },
+  {
+    id: "nanase",
+    name: "Nijiro Nanase",
+    position: "Forward",
+    team: "Blue Lock",
+    trait: "Weapon unknown",
+    blurb: "An earnest forward who tries out alongside Isagi and Rin in the third selection.",
+    hue: 185,
+    featured: false,
+    demoRating: 83,
+  },
+  {
+    id: "kurona",
+    name: "Ranze Kurona",
+    position: "Forward",
+    team: "Bastard München",
+    trait: "Speed",
+    blurb: "A quick, small forward who links up with Isagi at Bastard München.",
+    hue: 350,
+    featured: false,
+    demoRating: 86,
+  },
+];
 
-/** Homepage gallery: the featured strikers first, then everyone else. */
-export const galleryCharacters = [...featuredCharacters, ...characters.filter((c) => !c.featured)];
+/** Every character in the database, each listed once. */
+export const characters: NexusCharacter[] = [...coreCharacters, ...additionalCharacters];
+
+export const featuredCharacters = coreCharacters.filter((c) => c.featured);
+
+/** Homepage gallery: the featured strikers first, then the rest of the first line-up. */
+export const galleryCharacters = [...featuredCharacters, ...coreCharacters.filter((c) => !c.featured)];
+
+/** Database order: names A–Z. */
+export const alphabeticalCharacters = [...characters].sort((a, b) => a.name.localeCompare(b.name));
 
 /** Matches a search against a character's name, team, position and trait. */
 export function searchCharacters(list: NexusCharacter[], query: string): NexusCharacter[] {

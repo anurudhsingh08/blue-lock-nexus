@@ -12,14 +12,20 @@ export function FeaturedCharacters() {
       <SectionHeading
         eyebrow="Featured characters"
         title="The egoists to know"
-        description="The faces at the heart of the story. A glowing emblem holds the place wherever a picture is still to come."
+        description="The faces at the heart of the story. Tap a card to open the full profile."
       />
       <ul className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
         {galleryCharacters.map((c, i) => (
           <li
             key={c.id}
-            className="nexus-reveal group bg-gradient-card shadow-soft relative overflow-hidden rounded-xl border border-border transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
+            className="nexus-reveal group bg-gradient-card shadow-soft relative overflow-hidden rounded-xl border border-border transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-glow"
           >
+            <Link
+              to="/characters/$characterId"
+              params={{ characterId: c.id }}
+              aria-label={`Open ${c.name}'s profile`}
+              className="absolute inset-0 z-10 rounded-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+            />
             <Portrait
               character={c}
               slotLabel

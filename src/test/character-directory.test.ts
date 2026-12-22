@@ -18,6 +18,12 @@ describe("character database", () => {
     expect(characters.filter((c) => !hasProfile(c.id))).toEqual([]);
   });
 
+  it("lists each character once, with more than the first 19", () => {
+    expect(characters.length).toBeGreaterThan(19);
+    expect(new Set(characters.map((c) => c.id)).size).toBe(characters.length);
+    expect(new Set(names(characters)).size).toBe(characters.length);
+  });
+
   it("filters by team and position together", () => {
     const found = filterCharacters(characters, { ...none, team: "Team V", position: "Midfielder" }, []);
     expect(names(found)).toEqual(["Reo Mikage"]);
@@ -26,6 +32,7 @@ describe("character database", () => {
   it("filters by category", () => {
     expect(names(filterCharacters(characters, { ...none, category: "Staff" }, []))).toEqual([
       "Anri Teieri",
+      "Jinpachi Ego",
     ]);
   });
 
@@ -37,7 +44,11 @@ describe("character database", () => {
   it("sorts names A–Z and puts unrated characters last when sorting by rating", () => {
     const byName = names(sortCharacters(characters, "name-asc"));
     expect(byName).toEqual([...byName].sort((a, b) => a.localeCompare(b)));
-    expect(sortCharacters(characters, "rating").at(-1)?.name).toBe("Anri Teieri");
+    expect(
+      sortCharacters(characters, "rating")
+        .slice(-2)
+        .map((c) => c.name),
+    ).toEqual(["Anri Teieri", "Jinpachi Ego"]);
   });
 
   it("adds a favourite, and removes it when toggled again", () => {
@@ -54,7 +65,7 @@ describe("character profile links", () => {
   };
 
   it("lists teammates from the same team, without the character itself", () => {
-    expect(names(teammatesOf(byId("nagi"), characters))).toEqual(["Reo Mikage"]);
+    expect(names(teammatesOf(byId("nagi"), characters))).toEqual(["Reo Mikage", "Zantetsu Tsurugi"]);
   });
 
   it("orders related characters: relationships, then rivals, then teammates, each once", () => {

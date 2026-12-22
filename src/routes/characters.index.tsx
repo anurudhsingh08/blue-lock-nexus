@@ -16,17 +16,17 @@ import {
   uniqueSorted,
 } from "@/lib/character-directory";
 import { getProfile } from "@/lib/character-profiles";
-import { galleryCharacters } from "@/lib/nexus-data";
+import { characters } from "@/lib/nexus-data";
 import { cn } from "@/lib/utils";
 
-const defaults = { q: "", team: "", position: "", category: "", sort: "featured", fav: false };
+const defaults = { q: "", team: "", position: "", category: "", sort: "name-asc", fav: false };
 
 const searchSchema = z.object({
   q: z.string().default("").catch(""),
   team: z.string().default("").catch(""),
   position: z.string().default("").catch(""),
   category: z.string().default("").catch(""),
-  sort: z.string().default("featured").catch("featured"),
+  sort: z.string().default("name-asc").catch("name-asc"),
   fav: z.boolean().default(false).catch(false),
 });
 
@@ -51,9 +51,9 @@ export const Route = createFileRoute("/characters/")({
   pendingComponent: CharactersPending,
 });
 
-const teamOptions = uniqueSorted(galleryCharacters.map((c) => c.team));
-const positionOptions = uniqueSorted(galleryCharacters.map((c) => c.position));
-const categoryOptions = uniqueSorted(galleryCharacters.map((c) => getProfile(c.id).category));
+const teamOptions = uniqueSorted(characters.map((c) => c.team));
+const positionOptions = uniqueSorted(characters.map((c) => c.position));
+const categoryOptions = uniqueSorted(characters.map((c) => getProfile(c.id).category));
 
 function pick(value: string, options: string[]): string {
   return options.includes(value) ? value : "";
@@ -68,7 +68,7 @@ function CharactersPage() {
   const team = pick(search.team, teamOptions);
   const position = pick(search.position, positionOptions);
   const category = pick(search.category, categoryOptions);
-  const sort = isSortKey(search.sort) ? search.sort : "featured";
+  const sort = isSortKey(search.sort) ? search.sort : "name-asc";
 
   const update = (patch: Partial<typeof defaults>) =>
     void navigate({
@@ -80,7 +80,7 @@ function CharactersPage() {
 
   const results = sortCharacters(
     filterCharacters(
-      galleryCharacters,
+      characters,
       { q: text, team, position, category, favoritesOnly: search.fav },
       favorites,
     ),
@@ -107,8 +107,8 @@ function CharactersPage() {
               Every <span className="text-gradient-nexus">egoist</span> on file
             </h1>
             <p className="mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
-              {galleryCharacters.length} characters so far. Open a card for the full profile.
-              Anything not checked against an official source is shown as “Not yet added”.
+              {characters.length} characters, listed A–Z. Open a card for the full profile.
+              Anything not checked against an official source is shown as “Unknown”.
             </p>
             <div className="mt-6">
               <SourceLegend />

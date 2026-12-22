@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 import { Crest } from "./crest";
 
-/** Character picture when one has been supplied, otherwise an emblem holding its place. */
+/** Character picture when one has been supplied, otherwise an original emblem in the same square frame. */
 export function Portrait({
   character,
   className,
@@ -12,7 +12,7 @@ export function Portrait({
 }: {
   character: NexusCharacter;
   className?: string;
-  /** Show a "Picture coming soon" note on the empty slot (large slots only). */
+  /** Show the team name under the emblem (large slots only). */
   slotLabel?: boolean;
   /** The first picture a visitor sees on the page: load it straight away. */
   priority?: boolean;
@@ -37,8 +37,8 @@ export function Portrait({
             className="absolute inset-0 size-full"
           />
           {slotLabel ? (
-            <span className="absolute inset-x-0 bottom-3 hidden text-center sm:block text-[10px] font-semibold tracking-[0.18em] text-foreground/60 uppercase sm:text-[11px]">
-              Picture coming soon
+            <span className="absolute inset-x-2 bottom-3 truncate text-center font-display text-[10px] font-semibold tracking-[0.2em] text-foreground/75 uppercase sm:text-xs">
+              {character.team}
             </span>
           ) : null}
         </>

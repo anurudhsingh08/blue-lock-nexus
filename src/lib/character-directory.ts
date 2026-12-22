@@ -11,11 +11,11 @@ export type DirectoryFilters = {
 };
 
 export const sortOptions = [
-  { value: "featured", label: "Featured first" },
   { value: "name-asc", label: "Name A–Z" },
   { value: "name-desc", label: "Name Z–A" },
+  { value: "featured", label: "Featured first" },
   { value: "height", label: "Height, tallest first" },
-  { value: "rating", label: "Nexus rating (demo)" },
+  { value: "rating", label: "Nexus rating (fan-made)" },
 ] as const;
 
 export type SortKey = (typeof sortOptions)[number]["value"];
@@ -66,7 +66,7 @@ export function sortCharacters(list: NexusCharacter[], sort: SortKey): NexusChar
     case "rating":
       return [...list].sort((a, b) => desc(a.demoRating, b.demoRating) || byName(a, b));
     case "featured":
-      return list;
+      return [...list].sort((a, b) => Number(b.featured) - Number(a.featured) || byName(a, b));
   }
 }
 

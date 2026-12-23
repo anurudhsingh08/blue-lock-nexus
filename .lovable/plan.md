@@ -1,125 +1,107 @@
-# Cinematic homepage and 3D intro for Blue Lock Nexus
+# Completing the non-3D Blue Lock Nexus website
 
-## What you will get
+The 3D intro and all 3D animation are out of this plan. No 3D libraries, scenes, intro, football or silhouettes will be added, the top banner's animated background is left exactly as it is, and no 3D folder or file delivered later will be touched.
 
-- A short opening scene (about 6 seconds) the first time someone opens the homepage in a visit: dark navy stadium, electric-blue and cyan floodlights, drifting fog and particles, a spinning 3D football inside glowing energy rings, striker silhouettes at the edges, then the BLUE LOCK NEXUS name reveal.
-- A **Skip Intro** button visible from the first moment, and an **ENTER THE NEXUS** button at the end. Both close the scene and land on the existing homepage. The scene also closes by itself if nothing is pressed.
-- The existing top banner upgraded to match: floodlight beams, slow fog, floating particles and silhouettes behind the current headline, buttons and counters, which stay as they are.
-- A small "Replay intro" link in the footer.
-- No sound, no fast flashing. All motion is slow fades and sweeps.
+## What is already complete
 
-Everything below the banner (characters, search, teams, rankings, flashcards, story, PWC, quiz, footer), the character database and every profile page stay untouched.
+- Homepage with top banner, featured characters, quick search, footer with About, Privacy and Disclaimer.
+- Character database page: 33 characters, A–Z by default, search, team / position / category filters, sorting, favourites-only view, empty states, filters kept in the page address.
+- Profile pages for every character: picture or emblem, basic information, football profile, personality, relationships, career, related characters, previous / next, favourite button, "Unknown" for missing facts, canon vs fan-made labels.
+- Favourites saved on the device.
+- Phone menu with search shortcut.
 
-## What I found in the project
+## What is incomplete or only a preview
 
-- The homepage is `src/routes/index.tsx`, composing separate sections from `src/components/nexus/`. The banner is `hero.tsx` with a code-drawn animated backdrop defined in `src/styles.css`.
-- React 19 with TanStack Start, pages rendered on the server first. No 3D library is installed yet.
-- Three.js with React Three Fiber version 9 is compatible with this setup, so the 3D route is the main proposal, with a CSS version as fallback.
-- Saved project rules: no AI-generated pictures, original art only, unofficial fan project. So the silhouettes and football will be drawn in code, not generated or downloaded.
-
-## 1. Existing files reused or changed
-
-| File | Change |
+| Area | State today |
 | --- | --- |
-| `src/routes/index.tsx` | Add one line mounting the intro above the existing sections. Nothing removed or reordered. |
-| `src/components/nexus/hero.tsx` | Add new backdrop layers behind the existing content. Headline, buttons, counters and section id unchanged. |
-| `src/styles.css` | New utilities and keyframes (floodlight beams, fog drift, particle float, brand reveal) built on the current colour tokens. Existing rules kept. |
-| `src/components/nexus/site-footer.tsx` | Add the "Replay intro" link. |
-| `src/routes/__root.tsx` | A tiny early script so returning visitors in the same visit never see the intro flash. |
-| `AGENTS.md`, `roadmap.md` | Record the 3D decision and track the work. |
+| Teams | Homepage cards only; not clickable, no team page, no player list |
+| Rankings | Top 6 only, labelled "arrives in a later phase" |
+| Flashcards | A few sample cards, no decks, no progress |
+| Story | Short arc summaries only, "arrives in a later phase" |
+| PWC | Three explanation cards, no information page |
+| Quiz | Teaser only, button just jumps to flashcards |
+| Comparison, random character, global search, favourites page | Do not exist |
+| Contact | Says "form will be added later" |
+| Search engines | No sitemap, no canonical addresses, plain "404" page without the site menu |
+| Last session's phone-menu, emblem and 14-new-character changes | Built but never confirmed in a browser |
 
-Not touched: `nexus-data.ts`, character routes, profile components, database logic, favourites, tests for them.
+## What will be built
 
-## 2. New files and dependencies
+### 1. Characters
+- A–Z letter bar on the database page to jump to a letter, with a count per letter.
+- **Random character** button in the database and the menu.
+- **Compare** two characters side by side (height, position, team, weapon, abilities, fan-made rating clearly labelled), chosen from the cards or a profile, shareable by link.
+- **Favourites page** listing saved characters, with a clear-all option and a count in the menu.
+- Profile polish: jump links between sections on phone, a compare button, consistent picture frames, tidier spacing.
 
-New folder `src/components/nexus/intro/`:
+### 2. Teams
+- Team list page and a page per team: description, stage of the story, its players from the existing database linking to their profiles. Homepage team cards become clickable.
 
-- `intro-overlay.tsx` — the full-screen intro shell: Skip Intro, brand reveal, ENTER THE NEXUS, timing, focus handling, closing.
-- `intro-scene.tsx` — the 3D scene only (football, rings, floodlights, fog, particles). The only file that imports the 3D library.
-- `intro-fallback.tsx` — the CSS version of the same scene.
-- `striker-silhouettes.tsx` — original silhouettes drawn as vector shapes, shared by intro, fallback and banner.
-- `stadium-backdrop.tsx` — the CSS floodlights, fog and particles used in the banner.
+### 3. Rankings
+- Full rankings page with every rated character, filter by team and position, links to profiles. The fan-made label stays prominent. A separate small table shows only the official in-story ranks already recorded in profiles, labelled as canon; nothing new is invented.
 
-New in `src/lib/`:
+### 4. Flashcards
+- Flashcards page with decks by category, shuffle, "known / still learning" marking saved on the device, and progress per deck. Extra cards are generated only from facts already in the database (for example team, position, voice actor), so no new unverified facts enter.
 
-- `intro-mode.ts` — the plain rule that picks "3D", "CSS" or "still" from device signals, plus the remembered "seen this visit" flag.
+### 5. Story explorer
+- Story page with the arcs as a timeline, spoiler-light summaries, and the characters and teams involved in each arc linking to their pages. Chapter-by-chapter detail is not added, because it is not verified.
 
-New test: `src/test/intro-mode.test.ts`.
+### 6. PWC information
+- PWC page: what the game is, a clear not-affiliated notice, and a list of characters whose profile already records a PWC appearance. No game stats or artwork.
 
-Dependencies: `three`, `@react-three/fiber` (version 9), and `@types/three` for development. No extra effect or helper libraries, to keep the download small. No models, textures, audio or paid services.
+### 7. Quiz
+- Knowledge quiz: multiple-choice questions built from verified database facts, score at the end, best score saved on the device, retry.
+- "Which striker are you?" quiz: a short fan-made personality quiz ending on a character profile, clearly labelled as fan-made fun.
 
-## 3. Isolating and lazy-loading the 3D
+### 8. Global search and navigation
+- A search box opened from the top bar on every page (also with the keyboard), finding characters, teams, story arcs and pages in one list.
+- Menu items for Teams, Rankings, Flashcards, Story, PWC and Quiz switch from homepage jumps to their new pages; homepage sections stay as previews with a "See all" link. "Arrives in a later phase" labels are removed where the page now exists.
+- Current page highlighted in the menu; breadcrumbs on inner pages.
 
-```text
-index.tsx
-  └─ IntroOverlay            (plain HTML/CSS, always light)
-       ├─ IntroFallback      (CSS scene, shown first and as fallback)
-       └─ lazy(IntroScene)   (3D, browser only, loaded on demand)
-```
+### 9. Phone, accessibility, search engines, speed
+- Phone pass on every new and existing page: no sideways scrolling, comfortable tap sizes, readable tables.
+- Accessibility pass: skip-to-content link, heading order, labels, keyboard use of tabs, cards, quiz and search, visible focus, colour contrast, reduced-motion respected.
+- Each page gets its own title, description and canonical address; a sitemap listing every page, character and team; structured data for the site and profiles; a branded "page not found" screen with the menu.
+- Pictures below the first screen load lazily with reserved space; new pages are loaded only when visited.
 
-- The 3D file is loaded with a lazy import behind a browser-only boundary, so it is never part of the server-rendered page or the main download, and other pages never load it.
-- The CSS scene shows immediately; the 3D scene fades in over it once ready. If the 3D download is slow or fails, the visitor simply keeps the CSS scene.
-- An error boundary around the 3D scene means a 3D failure can never break the homepage.
-- When the intro closes, the 3D scene is removed completely and its memory released. The banner afterwards uses CSS only.
+### 10. Contact
+- The footer note stays honest. A working contact form needs somewhere to store or send messages, so it is left out unless you ask for it.
 
-## 4. Preserving the homepage and routes
+## What stays untouched
 
-- The intro is an overlay on top of the homepage, not a new page, so the address, search-engine content and all section links stay the same.
-- Homepage content is still delivered in full underneath; search engines and link previews see the existing page.
-- "Seen" is remembered for the browser visit, so going to the character database and back does not replay it.
-- While the intro is open, the page behind does not scroll and keyboard focus stays in the intro; on close, focus moves to the homepage headline. Escape also skips.
-- Banner changes are added as background layers only.
+- Top banner and its animated background.
+- All existing pages, addresses, pictures, character data and favourites already saved on visitors' devices.
+- Anything 3D, now or later.
 
-## 5. Mobile performance and fallbacks
+## Order of work
 
-| Situation | What is shown |
-| --- | --- |
-| Capable device | 3D scene |
-| No 3D support, 3D error, or lost graphics context | CSS scene |
-| Low-memory or data-saver device | CSS scene |
-| "Reduce motion" setting on | Still brand screen with ENTER THE NEXUS, no movement |
+1. Browser check of last session's unconfirmed changes; fix what it finds.
+2. Shared pieces: page frame with breadcrumbs, global search, menu update.
+3. Teams and Rankings pages.
+4. Compare, random character, favourites page, A–Z bar, profile polish.
+5. Flashcards and Quiz pages.
+6. Story and PWC pages.
+7. Accessibility, phone, sitemap and page-title pass.
+8. Full browser check on phone and desktop sizes.
 
-Android-friendly limits for the 3D scene:
+## Risks
 
-- Sharpness capped (pixel ratio 1.5 on desktop, 1.25 on phones), no anti-aliasing on phones.
-- No shadows, no post-processing; glow is faked with soft additive sprites.
-- Football and rings built in code with low detail; about 300 particles on phones, 800 on desktop, drawn in one batch.
-- Rendering pauses when the tab is hidden.
-- Hard time limit: the intro ends by itself after about 8 seconds even if frames are slow.
+- New flashcard and quiz questions are limited to facts already in the database, so decks will be modest until more verified facts are added.
+- Several earlier facts (weapons, teams and positions of the 14 newer characters, some story details) were written from memory; they will be re-checked against sources during this work and anything unconfirmed set to "Unknown".
+- 16 characters still have emblems instead of pictures until you send pictures.
+- The work is large; it will be delivered in the order above so each stage is usable on its own.
 
-## 6. Stages, risks and checks
+## How it will be checked
 
-Stages:
-
-1. Rule for choosing 3D / CSS / still, with its test; intro shell with Skip, Enter, auto-close and remembered state.
-2. CSS scene and silhouettes; banner backdrop upgrade.
-3. 3D scene, lazy loading, error and lost-context handling.
-4. Footer replay link, polish of timing and brand reveal.
-5. Checks and fixes.
-
-Risks:
-
-- 3D library adds download size: limited by lazy loading and showing the CSS scene first.
-- Weak Android phones may stutter: covered by the limits above and the automatic CSS fallback.
-- Intro could annoy repeat visitors: once per visit, Skip always visible, short length.
-- A brief flash of the homepage before the intro on first load: prevented by the early script in the page head.
-- The emulated test browser cannot measure real phone speed; a check on your own Android phone after the build is still worthwhile.
-
-Checks I will run:
-
-- Existing automatic tests plus the new rule test.
-- In a browser at phone (360 wide) and desktop sizes: intro appears, Skip works, ENTER THE NEXUS lands on the homepage, auto-close works, no replay on return, footer replay works.
-- With 3D switched off: CSS scene appears. With reduce-motion on: still screen appears.
-- Screenshots of the 3D scene to confirm it is not blank.
-- Homepage sections, menu, character database, filters and a profile page still work, and no sideways scrolling on phone.
-- The browser check of last session's database and phone-menu changes, which was interrupted, is repeated in the same run.
+- Automatic tests for each new rule: comparison, random pick, rankings filters, quiz scoring, flashcard progress, global search matching, team player lists.
+- Browser run at phone and desktop sizes: every menu item, every new page, search, filters, compare, random, favourites, quiz from start to score, flashcard marking, team to profile links, keyboard-only pass, no sideways scrolling.
+- Sitemap and page titles read from the running site.
 
 ## Technical details
 
-- `IntroOverlay` is rendered on the server as a CSS shell; an inline head script sets `data-intro-seen` on `<html>` from `sessionStorage` before paint so CSS hides it for returning visitors without a hydration mismatch.
-- `IntroScene` via `React.lazy` inside `<ClientOnly>` and `<Suspense fallback={null}>`; `/` keeps SSR (no `ssr: false`).
-- Mode rule inputs: `prefers-reduced-motion`, a WebGL context probe, `navigator.deviceMemory`, `navigator.connection.saveData`; pure function, unit-tested.
-- Canvas: `dpr` clamp, `antialias` off on coarse pointers, `powerPreference: "high-performance"`, `webglcontextlost` listener switching to the CSS scene; per-frame values in refs, one `useFrame`, delta clamped.
-- Football: icosahedron-based mesh with a code-generated panel pattern; rings: thin torus meshes with additive material; fog: scene fog plus large soft sprites; particles: one `Points` object.
-- Colours read from the existing CSS tokens so the theme stays the single source.
-- AGENTS.md gets one rule: 3D lives only in `src/components/nexus/intro/intro-scene.tsx`, lazy-loaded, with the 3d-game skill noted.
+- New routes under `src/routes/`: `teams.index.tsx`, `teams.$teamId.tsx`, `rankings.tsx`, `flashcards.tsx`, `story.tsx`, `pwc.tsx`, `quiz.tsx`, `compare.tsx`, `favorites.tsx`, `sitemap[.]xml.ts`; filters, compare ids and quiz mode in URL search params (zod).
+- Pure logic in `src/lib/`: `compare.ts`, `quiz.ts`, `flashcard-decks.ts`, `global-search.ts`, `team-directory.ts`; content stays in `nexus-data.ts` and `character-profiles.ts`.
+- New components in `src/components/nexus/` (page shell, breadcrumbs, command search using the installed `cmdk`, compare table, letter bar, quiz and deck parts); existing components extended, none deleted.
+- Device-saved state (flashcard progress, best quiz score) follows the existing `use-favorites` pattern so pages stay hydration-safe.
+- `NavItem` type widened to the new routes; `__root.tsx` gets the branded not-found and canonical handling per route `head()`.
+- No new dependencies, no backend.

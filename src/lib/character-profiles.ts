@@ -33,6 +33,8 @@ export type CharacterProfile = {
   /** Japanese voice actor in the TV anime. */
   voiceActor?: string;
   pwc?: string;
+  /** Rank out of 300 on entering Blue Lock, as shown in the story. */
+  entryRank?: number;
   /** Where the character stands in the story (for example active or eliminated). */
   status?: string;
   dominantFoot?: string;
@@ -59,6 +61,7 @@ const PWC_ROSTER =
 const profiles: Record<string, CharacterProfile> = {
   isagi: {
     category: "Blue Lock player",
+    entryRank: 299,
     teamHistory: ["Team Z (First Selection)", "Blue Lock Eleven (U-20 match)", "Bastard München (Neo Egoist League)"],
     matches: ["Blue Lock Eleven vs Japan U-20"],
     rankingHistory: ["Ranked 299th of 300 on entering Blue Lock"],
@@ -106,6 +109,7 @@ const profiles: Record<string, CharacterProfile> = {
   },
   bachira: {
     category: "Blue Lock player",
+    entryRank: 290,
     teamHistory: ["Team Z (First Selection)"],
     storyMoments: [
       "Isolated by football as a child, he imagines a 'monster' to play alongside.",
@@ -127,6 +131,7 @@ const profiles: Record<string, CharacterProfile> = {
   },
   nagi: {
     category: "Blue Lock player",
+    entryRank: 251,
     teamHistory: ["Team V (First Selection)"],
     japaneseName: "凪 誠士郎",
     birthday: "May 6",
@@ -159,6 +164,7 @@ const profiles: Record<string, CharacterProfile> = {
   },
   chigiri: {
     category: "Blue Lock player",
+    entryRank: 292,
     teamHistory: ["Team Z (First Selection)"],
     storyMoments: ["Runs at full speed again after a serious knee injury."],
     japaneseName: "千切 豹馬",
@@ -173,6 +179,7 @@ const profiles: Record<string, CharacterProfile> = {
   },
   kunigami: {
     category: "Blue Lock player",
+    entryRank: 291,
     dominantFoot: "Left",
     teamHistory: ["Team Z (First Selection)"],
     japaneseName: "國神 錬介",
@@ -187,6 +194,7 @@ const profiles: Record<string, CharacterProfile> = {
   },
   reo: {
     category: "Blue Lock player",
+    entryRank: 250,
     teamHistory: ["Team V (First Selection)"],
     japaneseName: "御影 玲王",
     birthday: "August 12",
@@ -344,6 +352,9 @@ const profiles: Record<string, CharacterProfile> = {
   },
   gagamaru: {
     category: "Blue Lock player",
+    entryRank: 296,
+    birthday: "January 2",
+    heightCm: 191,
     japaneseName: "我牙丸 吟",
     nationality: "Japan",
     teamHistory: ["Team Z (First Selection)"],
@@ -352,10 +363,11 @@ const profiles: Record<string, CharacterProfile> = {
   },
   raichi: {
     category: "Blue Lock player",
+    entryRank: 294,
     japaneseName: "雷市 陣吾",
     nationality: "Japan",
     teamHistory: ["Team Z (First Selection)"],
-    abilities: ["Shooting technique", "Physical strength"],
+    abilities: ["Shooting technique"],
     personality: "Aggressive and loud; he snarls at team-mates and opponents alike.",
     rankingHistory: ["Ranked 294th of 300 on entering Blue Lock"],
     appearances: [MANGA, SEASON_1, SEASON_2],
@@ -363,6 +375,7 @@ const profiles: Record<string, CharacterProfile> = {
   },
   kuon: {
     category: "Blue Lock player",
+    entryRank: 293,
     japaneseName: "久遠 渉",
     nationality: "Japan",
     teamHistory: ["Team Z (First Selection)"],
@@ -374,6 +387,7 @@ const profiles: Record<string, CharacterProfile> = {
   },
   igarashi: {
     category: "Blue Lock player",
+    entryRank: 300,
     japaneseName: "五十嵐 栗夢",
     nationality: "Japan",
     teamHistory: ["Team Z (First Selection)"],
@@ -382,6 +396,7 @@ const profiles: Record<string, CharacterProfile> = {
   },
   imamura: {
     category: "Blue Lock player",
+    entryRank: 295,
     japaneseName: "今村 遊大",
     nationality: "Japan",
     teamHistory: ["Team Z (First Selection)"],
@@ -390,6 +405,7 @@ const profiles: Record<string, CharacterProfile> = {
   },
   naruhaya: {
     category: "Blue Lock player",
+    entryRank: 297,
     japaneseName: "成早 朝日",
     nationality: "Japan",
     teamHistory: ["Team Z (First Selection)"],
@@ -398,6 +414,7 @@ const profiles: Record<string, CharacterProfile> = {
   },
   iemon: {
     category: "Blue Lock player",
+    entryRank: 298,
     japaneseName: "伊右衛門 送人",
     nationality: "Japan",
     teamHistory: ["Team Z (First Selection)"],
@@ -406,6 +423,7 @@ const profiles: Record<string, CharacterProfile> = {
   },
   kira: {
     category: "Blue Lock player",
+    entryRank: 289,
     japaneseName: "吉良 涼介",
     nationality: "Japan",
     relationships: [{ id: "isagi", note: "Meets him on the way to Blue Lock" }],
@@ -414,6 +432,9 @@ const profiles: Record<string, CharacterProfile> = {
   },
   zantetsu: {
     category: "Blue Lock player",
+    entryRank: 241,
+    birthday: "October 30",
+    heightCm: 187,
     japaneseName: "剣城 斬鉄",
     nationality: "Japan",
     teamHistory: ["Team V (First Selection)"],
@@ -429,6 +450,8 @@ const profiles: Record<string, CharacterProfile> = {
   },
   tokimitsu: {
     category: "Blue Lock player",
+    birthday: "March 21",
+    heightCm: 183,
     japaneseName: "時光 青志",
     nationality: "Japan",
     appearances: [MANGA, SEASON_1, SEASON_2],

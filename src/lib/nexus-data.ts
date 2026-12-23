@@ -282,7 +282,7 @@ const additionalCharacters: NexusCharacter[] = [
     name: "Gin Gagamaru",
     position: "Goalkeeper",
     team: "Blue Lock",
-    trait: "Acrobatic reflexes",
+    trait: "Spring-like body",
     blurb: "A Team Z forward with wild, spring-like movement who later takes over in goal for Blue Lock.",
     hue: 120,
     featured: false,
@@ -293,7 +293,7 @@ const additionalCharacters: NexusCharacter[] = [
     name: "Jingo Raichi",
     position: "Forward",
     team: "Team Z",
-    trait: "Shooting technique and physical strength",
+    trait: "Shooting technique",
     blurb: "A loud, aggressive Team Z player whose motto is 'sexy football'.",
     hue: 50,
     featured: false,
@@ -315,7 +315,7 @@ const additionalCharacters: NexusCharacter[] = [
     name: "Gurimu Igarashi",
     position: "Forward",
     team: "Team Z",
-    trait: "Drawing fouls",
+    trait: "Fighting spirit",
     blurb: "The son of a temple family, fighting to stay in Blue Lock so he does not have to inherit it.",
     hue: 70,
     featured: false,
@@ -337,8 +337,8 @@ const additionalCharacters: NexusCharacter[] = [
     name: "Asahi Naruhaya",
     position: "Forward",
     team: "Team Z",
-    trait: "Runs behind the defence",
-    blurb: "A small Team Z forward who plays for his family and times his runs behind the back line.",
+    trait: "Weapon unknown",
+    blurb: "A small Team Z forward who plays to support his family.",
     hue: 265,
     featured: false,
     demoRating: 79,
@@ -348,7 +348,7 @@ const additionalCharacters: NexusCharacter[] = [
     name: "Okuhito Iemon",
     position: "Goalkeeper",
     team: "Team Z",
-    trait: "Weapon unknown",
+    trait: "All-round play",
     blurb: "The dependable Team Z member who agrees to play in goal for the team.",
     hue: 100,
     featured: false,
@@ -381,8 +381,8 @@ const additionalCharacters: NexusCharacter[] = [
     name: "Jyubei Aryu",
     position: "Forward",
     team: "Blue Lock",
-    trait: "Long reach",
-    blurb: "A tall, long-limbed player who judges everything by how stylish it is.",
+    trait: "Aerial strength",
+    blurb: "A very tall player who judges everything by how stylish it is.",
     hue: 290,
     featured: false,
     demoRating: 87,
@@ -392,7 +392,7 @@ const additionalCharacters: NexusCharacter[] = [
     name: "Aoshi Tokimitsu",
     position: "Forward",
     team: "Blue Lock",
-    trait: "Physical strength",
+    trait: "Physique and stamina",
     blurb: "An anxious, self-doubting player with overwhelming strength and stamina.",
     hue: 235,
     featured: false,
@@ -414,8 +414,8 @@ const additionalCharacters: NexusCharacter[] = [
     name: "Ranze Kurona",
     position: "Forward",
     team: "Bastard München",
-    trait: "Speed",
-    blurb: "A quick, small forward who links up with Isagi at Bastard München.",
+    trait: "Weapon unknown",
+    blurb: "A small forward who links up with Isagi at Bastard München.",
     hue: 350,
     featured: false,
     demoRating: 86,
@@ -461,7 +461,15 @@ export function initials(name: string): string {
     .toUpperCase();
 }
 
-export type NexusTeam = { id: string; name: string; stage: string; blurb: string; hue: number };
+export type NexusTeam = {
+  id: string;
+  name: string;
+  stage: string;
+  blurb: string;
+  hue: number;
+  /** Story arc this team belongs to, when it belongs to one. */
+  arcId?: string;
+};
 
 export const teams: NexusTeam[] = [
   {
@@ -470,6 +478,7 @@ export const teams: NexusTeam[] = [
     stage: "First Selection",
     blurb: "The lowest-ranked group of the first selection, and where Isagi's story begins.",
     hue: 255,
+    arcId: "first-selection",
   },
   {
     id: "team-v",
@@ -477,6 +486,30 @@ export const teams: NexusTeam[] = [
     stage: "First Selection",
     blurb: "The dominant side of Building 5, led by Nagi, Reo and Zantetsu.",
     hue: 285,
+    arcId: "first-selection",
+  },
+  {
+    id: "team-x",
+    name: "Team X",
+    stage: "First Selection",
+    blurb: "Team Z's first opponents in the first selection, built around Barou.",
+    hue: 25,
+    arcId: "first-selection",
+  },
+  {
+    id: "team-y",
+    name: "Team Y",
+    stage: "First Selection",
+    blurb: "Niko's side in the first selection, and Team Z's second opponents.",
+    hue: 240,
+    arcId: "first-selection",
+  },
+  {
+    id: "blue-lock",
+    name: "Blue Lock",
+    stage: "The project",
+    blurb: "Players this database files under the Blue Lock project as a whole rather than under one team.",
+    hue: 205,
   },
   {
     id: "japan-u20",
@@ -484,6 +517,7 @@ export const teams: NexusTeam[] = [
     stage: "U-20 Match",
     blurb: "The national youth side that faces the Blue Lock Eleven, with Aiku in defence and Sae in midfield.",
     hue: 15,
+    arcId: "u20",
   },
   {
     id: "bastard-munchen",
@@ -491,6 +525,7 @@ export const teams: NexusTeam[] = [
     stage: "Neo Egoist League",
     blurb: "The German club of the Neo Egoist League, built on rational football under Noel Noa.",
     hue: 225,
+    arcId: "neo-egoist-league",
   },
   {
     id: "manshine-city",
@@ -498,6 +533,7 @@ export const teams: NexusTeam[] = [
     stage: "Neo Egoist League",
     blurb: "The English club of the Neo Egoist League, focused on peak physical ability.",
     hue: 195,
+    arcId: "neo-egoist-league",
   },
   {
     id: "pxg",
@@ -505,6 +541,7 @@ export const teams: NexusTeam[] = [
     stage: "Neo Egoist League",
     blurb: "The French club of the Neo Egoist League, led by master striker Julian Loki.",
     hue: 335,
+    arcId: "neo-egoist-league",
   },
 ];
 
@@ -577,8 +614,11 @@ export const storyArcs: StoryArc[] = [
   },
 ];
 
+/** Pages that have their own address. Add a path here once its page exists. */
+export type ModuleRoute = "/" | "/characters";
+
 /** A menu entry: a module page once it has one, otherwise a section of the homepage. */
-export type NavItem = { label: string; hash: string } | { label: string; to: "/characters" };
+export type NavItem = { label: string; hash: string } | { label: string; to: ModuleRoute };
 
 export const navItems: NavItem[] = [
   { label: "Home", hash: "home" },

@@ -8,6 +8,8 @@ export type DirectoryFilters = {
   position: string;
   category: string;
   favoritesOnly: boolean;
+  /** First letter of the name, or empty for every letter. */
+  letter?: string;
 };
 
 export const sortOptions = [
@@ -25,7 +27,7 @@ export function isSortKey(value: string): value is SortKey {
 }
 
 /** Every word typed must appear in the name, Japanese name, nickname, team, position or weapon. */
-function matchesText(c: NexusCharacter, query: string): boolean {
+export function matchesText(c: NexusCharacter, query: string): boolean {
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (terms.length === 0) return true;
   const p = getProfile(c.id);
@@ -45,7 +47,8 @@ export function filterCharacters(
       (!filters.team || c.team === filters.team) &&
       (!filters.position || c.position === filters.position) &&
       (!filters.category || getProfile(c.id).category === filters.category) &&
-      (!filters.favoritesOnly || favorites.includes(c.id)),
+      (!filters.favoritesOnly || favorites.includes(c.id)) &&
+      (!filters.letter || firstLetter(c) === filters.letter),
   );
 }
 
@@ -107,4 +110,27 @@ export function relatedCharacters(
     related.push({ character, reason });
   }
   return related.slice(0, limit);
+}
+
+export function firstLetter(c: NexusCharacter): string {
+  return c.name.charAt(0).toUpperCase();
+}
+
+/** Letters that start at least one name, A–Z, with how many names each starts. */
+export function letterCounts(list: NexusCharacter[]): { letter: string; count: number }[] {
+  const counts = new Map<string, number>();
+  for (const c of list) counts.set(firstLetter(c), (counts.get(firstLetter(c)) ?? 0) + 1);
+  return [...counts.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([letter, count]) => ({ letter, count }));
+}
+
+/** Picks a character at random, never the one being looked at. `rand` returns a number from 0 up to 1. */
+export function randomCharacter(
+  list: NexusCharacter[],
+  rand: () => number,
+  excludeId?: string,
+): NexusCharacter | undefined {
+  const pool = list.filter((c) => c.id !== excludeId);
+  return pool[Math.min(pool.length - 1, Math.floor(rand() * pool.length))];
 }
